@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro';
+import { PAGES, GUIDE_ORDER } from '../data/pages';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+const items = GUIDE_ORDER.map((k) => PAGES[k]);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="AviatorPlay — página inicial">
+      <Logo />
+      <span class="brand-name">Aviator<span>Play</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Guias">
+      <ul>
+        {items.map((p) => (
+          <li>
+            <a href={p.path} aria-current={currentPath === p.path ? 'page' : undefined}>{p.navLabel}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="nav-mobile">
+      <summary>
+        <span class="burger" aria-hidden="true"></span>
+        <span>Menu</span>
+      </summary>
+      <nav aria-label="Guias (menu)">
+        <ul>
+          <li><a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Início</a></li>
+          {items.map((p) => (
+            <li>
+              <a href={p.path} aria-current={currentPath === p.path ? 'page' : undefined}>{p.navLabel}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

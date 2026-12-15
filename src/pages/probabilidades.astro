@@ -1,0 +1,132 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import InfoCta from '../components/InfoCta.astro';
+import Faq from '../components/Faq.astro';
+import FaqItem from '../components/FaqItem.astro';
+import DataTable from '../components/DataTable.astro';
+import Disclosure from '../components/Disclosure.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import SourceList from '../components/SourceList.astro';
+import { PAGES } from '../data/pages';
+import { SOURCES } from '../data/sources';
+
+const page = PAGES.probabilidades;
+---
+
+<PageLayout page={page} reviewNeeded="quantitativa">
+  <DirectAnswer slot="lead">
+    <p>
+      <strong>RTP é uma medida teórica de longo prazo, não uma previsão individual.</strong> Ele descreve uma média
+      esperada ao longo de um número muito grande de rodadas — não quanto alguém vai receber em uma sessão. No curto
+      prazo, os resultados variam muito, e nenhuma sequência passada indica a próxima rodada. O Aviator não é uma forma
+      de ganhar dinheiro ou de obter renda.
+    </p>
+  </DirectAnswer>
+
+  <p>
+    Quem pesquisa “jogo do aviãozinho que ganha dinheiro” costuma encontrar promessas que misturam conceitos
+    estatísticos. Este guia separa quatro ideias — probabilidade, RTP, variância e valor esperado — com exemplos
+    genéricos de moeda que <strong>não</strong> representam o Aviator nem são estratégia de jogo. Não publicamos o
+    percentual de RTP do Aviator porque não localizamos documento primário e versionado da desenvolvedora que o confirme.
+  </p>
+
+  <h2>O que é RTP?</h2>
+  <p>
+    <strong>RTP (<em>return to player</em>, retorno ao jogador) é a fração teórica do total apostado que um jogo devolve
+    em prêmios no longo prazo.</strong> A diferença entre o total apostado e o RTP é a margem retida por quem opera o
+    jogo. Um RTP abaixo de 100% significa que, em média, os participantes perdem dinheiro.
+  </p>
+  <h3>RTP teórico versus retorno observado</h3>
+  <p>
+    O RTP teórico vem do desenho matemático do jogo. O retorno observado é o que de fato acontece em um conjunto de
+    rodadas — e pode ficar muito acima ou muito abaixo do teórico em amostras pequenas. Só com um número enorme de
+    rodadas a média observada tende a se aproximar da teórica. Por isso, o RTP não diz nada sobre uma pessoa, um dia ou
+    uma sessão específica.
+  </p>
+
+  <h2>O que é variância?</h2>
+  <p>
+    <strong>Variância mede o quanto os resultados se espalham em torno da média.</strong> Jogos de alta variância
+    alternam longos períodos de perdas com resultados isolados maiores, o que torna amostras pequenas especialmente
+    enganosas.
+  </p>
+  <p>
+    Exemplo matemático com uma moeda honesta (sem relação com apostas): a chance de cara é de 50% em cada lançamento.
+    Mesmo assim, em apenas 10 lançamentos, obter 7 caras ou mais acontece em cerca de 17% das vezes
+    (176 de 1.024 combinações possíveis). Quem visse só essa amostra poderia concluir, erradamente, que a moeda
+    “favorece cara”.
+  </p>
+  <p>
+    Agora um jogo hipotético: você entrega 10 pontos; se der cara, recebe 19; se der coroa, nada. O valor esperado é
+    0,5 × 19 − 10 = −0,5 ponto por rodada, ou seja, um retorno teórico de 95% (9,5 de 10). Ainda assim, em poucas
+    rodadas alguém pode sair “à frente” — por variância, não por habilidade. No longo prazo, a perda média se impõe.
+  </p>
+  <DataTable
+    caption="Quadro comparativo: quatro conceitos que costumam ser confundidos"
+    headers={['Conceito', 'O que mede', 'Pergunta que responde', 'O que não responde']}
+    rows={[
+      ['Probabilidade', 'Chance de um evento em uma única tentativa', 'Qual a chance de dar cara agora?', 'Quando virá a próxima cara'],
+      ['Valor esperado', 'Ganho ou perda médio por rodada', 'Em média, quanto se ganha ou perde por rodada?', 'O resultado de uma sessão'],
+      ['RTP', 'Fração teórica devolvida em prêmios no longo prazo', 'Que parte do total apostado volta, em média?', 'Quanto uma pessoa vai receber'],
+      ['Variância', 'Dispersão dos resultados em torno da média', 'Quão diferentes podem ser os resultados no curto prazo?', 'Se a próxima rodada será boa ou ruim'],
+    ]}
+    note="Quadro conceitual do AviatorPlay com exemplos de moeda hipotéticos. Não contém dados do Aviator. Revisão quantitativa especializada pendente."
+  />
+
+  <h2>Por que sequências não garantem resultados?</h2>
+  <p>
+    <strong>Sequências não garantem resultados porque, em jogos com resultado aleatório, rodadas anteriores não
+    alteram a chance da próxima.</strong> A legislação brasileira descreve o jogo on-line como aquele em que o resultado
+    é determinado por um gerador randômico (MP nº 1.394/2026, art. 3º); nesse modelo, o histórico não carrega
+    “memória”.
+  </p>
+  <h3>Viés de padrões</h3>
+  <p>
+    O cérebro humano procura padrões mesmo onde eles não existem. Depois de várias rodadas que terminaram cedo, parece
+    “natural” que a próxima vá longe — essa é a falácia do apostador. Na moeda honesta, depois de cinco coroas
+    seguidas, a chance de cara no sexto lançamento continua sendo 50%.
+  </p>
+  <h3>Limites de evidência histórica</h3>
+  <p>
+    Históricos mostrados em grupos ou capturas de tela costumam ser recortes: amostras pequenas, selecionadas depois do
+    fato, sem registro das perdas. Ainda que a amostra fosse completa, um padrão passado só teria valor preditivo se o
+    modelo do jogo deixasse de ser aleatório — e nenhuma evidência apresentada até aqui demonstra isso.
+  </p>
+  <InfoCta href="/robos-e-sinais/" label="Conheça os riscos de promessas de previsão" text="Robôs, sinais e preditores alegam o que a matemática acima não sustenta." />
+
+  <Disclosure variant="risk" />
+
+  <Faq>
+    <FaqItem question="RTP garante retorno?">
+      <p>
+        Não. O RTP é uma média teórica sobre um volume enorme de rodadas. Em uma sessão, o resultado pode ser a perda de
+        todo o valor apostado. Um RTP abaixo de 100% indica, ao contrário, perda média para quem participa.
+      </p>
+    </FaqItem>
+    <FaqItem question="É possível transformar o Aviator em renda?">
+      <p>
+        Não. Com valor esperado negativo e alta variância, não existe método que transforme o jogo em fonte de renda.
+        Promessas desse tipo são sinal de alerta. Se o jogo já pesa no seu orçamento, veja o guia de
+        <a href="/jogo-responsavel/">jogo responsável</a>.
+      </p>
+    </FaqItem>
+    <FaqItem question="Uma sequência de resultados serve para prever a próxima rodada?">
+      <p>
+        Não. Em um jogo com resultado aleatório, a próxima rodada não depende das anteriores. Padrões em históricos são
+        coincidências esperadas em qualquer sequência aleatória.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <RelatedPages
+      items={[
+        { key: 'robos', anchor: 'robô aviator', note: 'Matriz de alegações, evidências exigidas e sinais de golpe.' },
+        { key: 'comoFunciona', note: 'Rodada, multiplicador e encerramento explicados.' },
+        { key: 'jogoResponsavel', anchor: 'jogo responsável', note: 'Sinais de alerta, apoio e proteção financeira.' },
+      ]}
+    />
+    <SourceList sources={[SOURCES.mp1394]} />
+  </Fragment>
+</PageLayout>

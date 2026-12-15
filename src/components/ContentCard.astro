@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  /** Título do card (pergunta do usuário). */
+  title: string;
+  /** Texto do link contextual. */
+  anchor: string;
+  answer: string;
+  benefit?: string;
+  headingLevel?: 'h2' | 'h3';
+  index?: number;
+}
+const { href, title, anchor, answer, benefit, headingLevel = 'h3', index } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="card">
+  {index !== undefined && <span class="card-index" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
+  <Heading class="card-title">{title}</Heading>
+  <p class="card-answer">{answer}</p>
+  {benefit && <p class="card-benefit">{benefit}</p>}
+  <a class="card-link" href={href}>Leia o guia: {anchor}<span aria-hidden="true"> →</span></a>
+</article>

@@ -1,0 +1,12 @@
+---
+/** Resposta direta logo abaixo do H1 (GEO/AEO): passagem autossuficiente. */
+interface Props {
+  label?: string;
+}
+const { label = 'Resposta direta' } = Astro.props;
+---
+
+<div class="direct-answer">
+  <p class="direct-answer-label">{label}</p>
+  <div class="direct-answer-body"><slot /></div>
+</div>

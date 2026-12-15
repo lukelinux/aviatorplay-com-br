@@ -1,0 +1,27 @@
+---
+import type { Source } from '../data/sources';
+
+interface Props {
+  sources: Source[];
+  title?: string;
+}
+const { sources, title = 'Fontes consultadas' } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="fontes">
+  <h2 id="fontes">{title}</h2>
+  <ol>
+    {sources.map((s) => (
+      <li id={`fonte-${s.id}`}>
+        <span class="source-publisher">{s.publisher}.</span>{' '}
+        <a href={s.url} rel="noopener" target="_blank">{s.title}<span class="visually-hidden"> (abre em nova aba)</span></a>
+        {s.documentDate && <span class="source-date"> Data da fonte: {s.documentDate}.</span>}
+        <span class="source-date"> Consultada em {s.checked}.</span>
+      </li>
+    ))}
+  </ol>
+  <p class="sources-note">
+    Encontrou uma informação desatualizada? Consulte nossa <a href="/politica-editorial/">política editorial</a> e
+    <a href="/contato/">solicite uma correção</a>.
+  </p>
+</section>

@@ -1,0 +1,33 @@
+---
+/**
+ * Bloco de autoria e transparência editorial. Exibe somente autores confirmados
+ * (src/data/site.ts → AUTHORS). Sem autores confirmados, informa a situação real.
+ */
+import { AUTHORS, SITE } from '../data/site';
+import { formatDatePtBr } from '../utils/seo';
+
+interface Props {
+  /** Tipo de revisão especializada que a página exige (ex.: "jurídica"). */
+  reviewNeeded?: string;
+}
+const { reviewNeeded } = Astro.props;
+---
+
+<aside class="editorial-info" aria-label="Autoria e atualização">
+  <div class="editorial-row">
+    <span class="editorial-label">Publicado por</span>
+    <span>
+      {AUTHORS.length > 0
+        ? AUTHORS.map((a, i) => (<>{i > 0 && ', '}<a href={a.profileUrl}>{a.name}</a> <span class="muted">({a.role})</span></>))
+        : <>AviatorPlay, site editorial independente. Autoria individual e revisão especializada{reviewNeeded ? ` (${reviewNeeded})` : ''} em confirmação — <a href="/autores/">veja Autores</a>.</>}
+    </span>
+  </div>
+  <div class="editorial-row">
+    <span class="editorial-label">Versão do texto</span>
+    <span><time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time> · fontes consultadas em <time datetime={SITE.sourcesCheckedDate}>{formatDatePtBr(SITE.sourcesCheckedDate)}</time></span>
+  </div>
+  <div class="editorial-row">
+    <span class="editorial-label">Transparência</span>
+    <span>Sem links de afiliados ou patrocínio. <a href="/politica-editorial/">Política editorial</a> · <a href="/contato/">Pedir correção</a></span>
+  </div>
+</aside>

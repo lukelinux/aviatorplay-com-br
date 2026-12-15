@@ -1,0 +1,29 @@
+---
+/** Tabela responsiva com legenda e nota. Rola horizontalmente em telas estreitas. */
+interface Props {
+  caption: string;
+  headers: string[];
+  rows: (string | number)[][];
+  note?: string;
+  /** Primeira coluna como cabeçalho de linha. */
+  rowHeaders?: boolean;
+}
+const { caption, headers, rows, note, rowHeaders = true } = Astro.props;
+---
+
+<div class="table-wrap" role="region" aria-label={caption} tabindex="0">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>{headers.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          {r.map((cell, i) => (i === 0 && rowHeaders ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{note && <p class="table-note">{note}</p>}

@@ -1,0 +1,21 @@
+---
+import { PAGES, type PageKey } from '../data/pages';
+
+interface Props {
+  items: { key: PageKey; anchor?: string; note: string }[];
+  title?: string;
+}
+const { items, title = 'Continue lendo' } = Astro.props;
+---
+
+<section class="related" aria-labelledby="related-title">
+  <h2 id="related-title">{title}</h2>
+  <ul class="related-list">
+    {items.map(({ key, anchor, note }) => (
+      <li>
+        <a href={PAGES[key].path}>{anchor ?? PAGES[key].h1}</a>
+        <span>{note}</span>
+      </li>
+    ))}
+  </ul>
+</section>

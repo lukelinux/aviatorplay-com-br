@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialInfo from '../components/EditorialInfo.astro';
+import Disclosure from '../components/Disclosure.astro';
+import ContentCard from '../components/ContentCard.astro';
+import InfoCta from '../components/InfoCta.astro';
+import Faq from '../components/Faq.astro';
+import FaqItem from '../components/FaqItem.astro';
+import DataTable from '../components/DataTable.astro';
+import SourceList from '../components/SourceList.astro';
+import { PAGES, GUIDE_ORDER, HUB_CARDS } from '../data/pages';
+import { SOURCES } from '../data/sources';
+import { SITE } from '../data/site';
+import { graph, websiteSchema, webPageSchema, organizationSchema } from '../utils/seo';
+
+const page = PAGES.home;
+const schema = graph(websiteSchema(), organizationSchema(), webPageSchema(page, { hasBreadcrumb: false }));
+---
+
+<BaseLayout title={page.seoTitle} description={page.description} path={page.path} schema={schema} modified={SITE.contentVersionDate}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Guia editorial independente</span>
+        <h1>{page.h1}</h1>
+        <p class="hero-lead">
+          <strong>O Aviator é um jogo de azar conhecido como jogo do aviãozinho.</strong> Trata-se de um <em>crash game</em>:
+          um multiplicador sobe enquanto um avião decola e a rodada pode terminar a qualquer momento, de forma aleatória.
+          O AviatorPlay não é o site oficial do jogo — aqui você entende o produto, seus riscos e a situação no Brasil.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="/como-funciona/">Entenda como funciona o Aviator</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src={page.image.src} alt={page.image.alt} width={page.image.width} height={page.image.height} fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <div class="container narrow prose">
+    <EditorialInfo />
+    <Disclosure />
+
+    <p>
+      No Brasil, o nome Aviator aparece em buscas por “jogo aviator”, “aviator ao vivo” ou “aplicativo aviator”, muitas
+      vezes misturado a páginas de terceiros que prometem ganhos fáceis. Esta página resume o que é o jogo, quem o
+      desenvolve, quais são os riscos e onde encontrar explicações mais detalhadas. Desde a Medida Provisória nº 1.394,
+      de 25 de setembro de 2026, a oferta e a publicidade de apostas de quota fixa — inclusive em jogos on-line — estão
+      proibidas no país, conforme aviso do Ministério da Fazenda.
+    </p>
+
+    <h2>O que é um crash game?</h2>
+    <p>
+      <strong>Crash game é um gênero de jogo de azar em que um multiplicador cresce até “quebrar” (<em>crash</em>) em um
+      ponto imprevisível.</strong> No Aviator, esse crescimento é representado por um avião que decola; por isso o jogo
+      ficou conhecido como “jogo do aviãozinho”. Quem aposta precisa encerrar a participação antes do fim da rodada para
+      receber algum valor — se a rodada termina antes, a aposta é perdida.
+    </p>
+    <p>
+      A legislação brasileira descreve esse tipo de produto como <em>jogo on-line</em>: um jogo em que o resultado é
+      determinado por um evento futuro aleatório, definido por um gerador randômico, conforme a definição da MP nº
+      1.394/2026. Os detalhes da rodada, do multiplicador e do encerramento estão no guia de
+      <a href="/como-funciona/">como funciona o Aviator</a>.
+    </p>
+
+    <h2>Quem desenvolveu o Aviator?</h2>
+    <p>
+      <strong>Segundo o Ministério da Justiça e Segurança Pública, o Aviator é desenvolvido pela empresa estoniana Spribe
+      OÜ.</strong> Desenvolvedora, operadoras de apostas, lojas de aplicativos e sites informativos são entidades
+      diferentes, e o nome do jogo em uma página não prova vínculo entre elas. O quadro abaixo separa cada papel e a
+      evidência que usamos.
+    </p>
+    <DataTable
+      caption="Quadro de identificação: quem é quem no ecossistema do Aviator"
+      headers={['Entidade', 'Papel', 'O que a evidência mostra']}
+      rows={[
+        ['Aviator', 'Produto (jogo on-line do gênero crash game)', 'Nome do jogo citado pelo MJSP/Senacon em notícia de 14/07/2026.'],
+        ['Spribe OÜ', 'Desenvolvedora do jogo', 'Identificada pelo MJSP como “empresa estoniana […] desenvolvedora do jogo eletrônico Aviator”.'],
+        ['Operadoras de apostas', 'Empresas que disponibilizavam o jogo ao público', 'A MP nº 1.394/2026 extinguiu as autorizações de apostas de quota fixa no Brasil; nenhuma operadora é indicada aqui.'],
+        ['Lojas e apps de terceiros', 'Distribuição de aplicativos', 'Usar o nome “Aviator” não comprova vínculo com a desenvolvedora.'],
+        ['AviatorPlay', 'Site editorial independente', 'Sem vínculo com desenvolvedora, operadoras ou lojas; não oferece apostas.'],
+      ]}
+      note="Fontes: MJSP/Senacon (14/07/2026) e MP nº 1.394/2026, consultadas em 15/12/2026."
+    />
+
+    <h2>Quais são os riscos?</h2>
+    <p>
+      <strong>O principal risco é a perda de dinheiro: o resultado de cada rodada é aleatório e nenhum método garante
+      retorno.</strong> Além disso, há riscos que vão além do jogo em si:
+    </p>
+    <ul>
+      <li><strong>Perda financeira:</strong> o multiplicador pode terminar antes de qualquer retorno, inclusive em várias rodadas seguidas.</li>
+      <li><strong>Aleatoriedade mal interpretada:</strong> sequências passadas não revelam a próxima rodada — veja as <a href="/probabilidades/">probabilidades do Aviator</a>.</li>
+      <li><strong>Páginas e apps falsos:</strong> sites, grupos e aplicativos usam o nome do jogo para coletar dados ou vender “robôs” e “sinais”.</li>
+      <li><strong>Situação legal:</strong> desde a MP nº 1.394/2026, a oferta de apostas de quota fixa é proibida no Brasil; plataformas que continuem oferecendo o jogo não têm autorização.</li>
+    </ul>
+    <InfoCta href="/seguranca/" label="Confira os riscos" text="Veja a linha do tempo das fontes oficiais e um checklist para reconhecer fraudes." />
+  </div>
+
+  <section class="section section-alt" aria-labelledby="guias">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="guias">Guias sobre o Aviator</h2>
+        <p>Cada guia responde a uma dúvida específica, com resposta direta, fontes datadas e sem links comerciais.</p>
+      </div>
+      <div class="cards">
+        {GUIDE_ORDER.map((key, i) => (
+          <ContentCard
+            href={PAGES[key].path}
+            title={HUB_CARDS[key].title}
+            anchor={HUB_CARDS[key].anchor}
+            answer={HUB_CARDS[key].answer}
+            benefit={HUB_CARDS[key].benefit}
+            index={i + 1}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container narrow prose">
+    <Faq>
+      <FaqItem question="Aviator é um jogo de habilidade?">
+        <p>
+          Não. O resultado de cada rodada é definido por um processo aleatório. A decisão de quando encerrar a
+          participação não altera o ponto em que a rodada termina; por isso, experiência ou “técnica” não transformam o
+          Aviator em jogo de habilidade. Entenda os conceitos em <a href="/probabilidades/">probabilidades do Aviator</a>.
+        </p>
+      </FaqItem>
+      <FaqItem question="Aviator e AviatorPlay são a mesma coisa?">
+        <p>
+          Não. Aviator é o nome do jogo desenvolvido pela Spribe OÜ. O AviatorPlay é um site editorial independente, sem
+          vínculo com a desenvolvedora ou com operadoras, que não oferece apostas, cadastro, download nem bônus. Saiba mais
+          em <a href="/sobre/">Sobre o AviatorPlay</a>.
+        </p>
+      </FaqItem>
+      <FaqItem question="Onde posso conferir informações sobre o jogo?">
+        <p>
+          Prefira fontes primárias e datadas: o aviso da Secretaria de Prêmios e Apostas do Ministério da Fazenda, o texto
+          da MP nº 1.394/2026 no Planalto e as notícias oficiais do MJSP. Listamos essas fontes abaixo e no guia
+          <a href="/seguranca/">Aviator é confiável?</a>, com a data de cada consulta.
+        </p>
+      </FaqItem>
+    </Faq>
+
+    <SourceList sources={[SOURCES.spaJogoResponsavel, SOURCES.mp1394, SOURCES.senacon]} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import DataTable from '../components/DataTable.astro';
+import InfoCta from '../components/InfoCta.astro';
+import { PAGES } from '../data/pages';
+import { AUTHORS } from '../data/site';
+
+const page = PAGES.autores;
+---
+
+<PageLayout page={page}>
+  <DirectAnswer slot="lead" label="Em resumo">
+    {AUTHORS.length > 0 ? (
+      <p><strong>Os conteúdos do AviatorPlay são escritos e revisados pelas pessoas listadas abaixo,</strong> com função e área de atuação indicadas.</p>
+    ) : (
+      <p>
+        <strong>Nesta versão do site, nenhuma autoria individual foi confirmada — por isso não publicamos nomes.</strong>
+        Os autores e revisores serão apresentados aqui somente depois de consentimento, verificação de experiência e
+        participação efetiva nos conteúdos.
+      </p>
+    )}
+  </DirectAnswer>
+
+  <h2>Quem escreve e revisa os conteúdos?</h2>
+  {AUTHORS.length > 0 ? (
+    <ul>
+      {AUTHORS.map((a) => (
+        <li><a href={a.profileUrl}>{a.name}</a> — {a.role}</li>
+      ))}
+    </ul>
+  ) : (
+    <div class="callout callout-pending">
+      <p class="callout-title">Autoria em confirmação</p>
+      <p>
+        Os guias atuais são publicados como conteúdo do AviatorPlay, sem atribuição a pessoas. Não usamos nomes de
+        especialistas, fotos de banco de imagens ou biografias genéricas para simular autoridade.
+      </p>
+    </div>
+  )}
+
+  <h2>Como verificamos a experiência dos autores?</h2>
+  <p>Antes de publicar o nome de alguém como autor ou revisor, exigimos:</p>
+  <ul class="checklist">
+    <li>Consentimento por escrito para a publicação do nome, da função e da biografia.</li>
+    <li>Currículo verificável, com publicações ou atuação profissional relevantes ao tema.</li>
+    <li>Participação real: o perfil só lista conteúdos que a pessoa escreveu ou revisou de fato.</li>
+    <li>Declaração de conflitos de interesse e vínculos com empresas do setor.</li>
+  </ul>
+
+  <h2>Quem é responsável por cada especialidade?</h2>
+  <p>
+    Os guias exigem competências diferentes. A tabela mostra as funções previstas e a situação de cada uma nesta versão.
+    O fluxo de revisão está detalhado na <a href="/politica-editorial/">política editorial</a>.
+  </p>
+  <DataTable
+    caption="Funções editoriais e situação"
+    headers={['Função', 'Guias relacionados', 'Situação']}
+    rows={[
+      ['Jornalista ou especialista do setor', 'O que é o Aviator; Segurança', 'A definir'],
+      ['Revisor quantitativo', 'Probabilidades; Como funciona; Robôs e sinais', 'A definir'],
+      ['Revisor jurídico', 'Segurança; Privacidade; Termos de uso', 'A definir'],
+      ['Profissional de saúde ou prevenção', 'Jogo responsável', 'A definir'],
+      ['Responsável editorial', 'Todos', 'A definir'],
+    ]}
+  />
+
+  <h2>Como solicitar uma correção?</h2>
+  <p>
+    Se encontrar um erro em qualquer conteúdo, siga as orientações da página de <a href="/contato/">contato</a>,
+    informando o endereço da página, o trecho e a fonte que embasa a correção.
+  </p>
+  <InfoCta href="/politica-editorial/" label="Conheça os critérios editoriais" />
+</PageLayout>

@@ -1,0 +1,133 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import InfoCta from '../components/InfoCta.astro';
+import Faq from '../components/Faq.astro';
+import FaqItem from '../components/FaqItem.astro';
+import DataTable from '../components/DataTable.astro';
+import Disclosure from '../components/Disclosure.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import SourceList from '../components/SourceList.astro';
+import { PAGES } from '../data/pages';
+import { SOURCES } from '../data/sources';
+
+const page = PAGES.robos;
+---
+
+<PageLayout page={page} reviewNeeded="técnica">
+  <DirectAnswer slot="lead">
+    <p>
+      <strong>Não há evidência apresentada de que robôs possam prever resultados.</strong> Robôs, sinais, “preditores” e
+      grupos de palpites prometem antecipar quando a rodada do Aviator vai terminar, mas não costumam mostrar testes
+      independentes, amostras completas ou critérios de erro. Como o resultado é aleatório, a promessa de acerto é o
+      primeiro sinal de alerta. Aqui você aprende a avaliar essas alegações — sem indicação de ferramentas ou grupos.
+    </p>
+  </DirectAnswer>
+
+  <p>
+    Termos como “robô aviator grátis”, “sinais aviator” ou “aviator predictor apk” estão entre as buscas mais comuns
+    sobre o jogo. Este guia não analisa produtos específicos nem afirma que um serviço determinado é fraudulento: ele
+    mostra quais provas uma alegação de previsão precisaria apresentar e quais sinais indicam golpe.
+  </p>
+
+  <h2>O que prometem os robôs?</h2>
+  <p>
+    <strong>Robôs e sinais prometem informar, antes ou durante a rodada, quando encerrar a participação para garantir
+    lucro.</strong> As alegações variam na forma, mas costumam se encaixar em dois tipos.
+  </p>
+  <h3>Sinais e preditores</h3>
+  <p>
+    “Sinais” são mensagens enviadas em grupos ou canais indicando um multiplicador-alvo. “Preditores” ou “robôs” são
+    aplicativos, scripts ou sites que dizem calcular o resultado a partir do histórico, de “padrões” ou de um suposto
+    acesso ao sistema do jogo. Alguns se apresentam como “manipuladores” ou versões “hackeadas”.
+  </p>
+  <h3>Promessas de acerto e renda</h3>
+  <p>
+    As ofertas costumam vir com taxas de acerto altíssimas, prints de ganhos, depoimentos e promessas de renda diária.
+    Nenhum desses elementos é evidência de capacidade preditiva: prints podem ser selecionados ou editados, e
+    depoimentos não mostram as perdas de quem seguiu as mesmas indicações.
+  </p>
+
+  <h2>Como avaliar evidências?</h2>
+  <p>
+    <strong>Uma alegação de previsão só merece consideração se vier com teste independente, amostra completa, critério de
+    erro definido antes e possibilidade de replicação.</strong> Depoimentos e capturas de tela não atendem a nenhum desses
+    requisitos.
+  </p>
+  <DataTable
+    caption="Matriz de avaliação: alegação × evidência exigida × sinal de alerta × resposta defensiva"
+    headers={['Alegação', 'Evidência que seria exigida', 'Sinal de alerta', 'Resposta defensiva']}
+    rows={[
+      ['“Acerta 95% das rodadas”', 'Registro completo e auditável de todas as previsões, feitas antes das rodadas', 'Só prints de acertos; sem registro das falhas', 'Desconsiderar a taxa divulgada'],
+      ['“Lê o algoritmo do jogo”', 'Demonstração técnica independente e replicável', 'Explicação vaga ou “segredo” não verificável', 'Não instalar nem pagar'],
+      ['“Sinais grátis no grupo”', 'Histórico integral do grupo, com perdas', 'Convite para pagar por “sala VIP” ou plano premium', 'Sair do grupo; não compartilhar dados'],
+      ['“Versão hackeada / manipulador”', 'Nenhuma: alterar o sistema de terceiros seria ilegítimo', 'Pedido de APK fora da loja ou de desativar proteções', 'Não instalar; manter o Play Protect ativo'],
+      ['“Renda garantida por dia”', 'Prova de valor esperado positivo — incompatível com jogo de margem retida', 'Urgência, contagem regressiva, “últimas vagas”', 'Tratar como golpe financeiro'],
+    ]}
+    note="Matriz editorial do AviatorPlay. Nenhum teste de aposta foi realizado para produzi-la."
+  />
+  <p>
+    A base matemática dessa matriz está nas <a href="/probabilidades/">probabilidades do Aviator</a>: em um jogo com
+    resultado aleatório e retorno teórico abaixo de 100%, nenhum método baseado em histórico produz ganho garantido.
+  </p>
+  <InfoCta href="/probabilidades/" label="Entenda por que sequências não garantem resultados" />
+
+  <h2>Como reconhecer golpes?</h2>
+  <p>
+    <strong>Desconfie de qualquer oferta que combine promessa de ganho, pressa e pedido de dinheiro ou de dados.</strong>
+    Esse é o padrão mais comum de fraude envolvendo o nome do jogo.
+  </p>
+  <h3>Pressão, pagamentos antecipados e credenciais</h3>
+  <ul class="checklist">
+    <li>Pedido de pagamento antecipado por acesso, “ativação” ou “liberação” do robô.</li>
+    <li>Pedido de login, senha, código recebido por SMS ou acesso remoto ao celular.</li>
+    <li>Pressão de tempo: “só hoje”, “últimas vagas”, “o algoritmo muda amanhã”.</li>
+    <li>Pedido de depósito em plataforma indicada pelo próprio vendedor do sinal.</li>
+  </ul>
+  <h3>Falsos aplicativos e grupos</h3>
+  <ul class="checklist">
+    <li>App publicado por conta desconhecida ou distribuído como APK fora da loja.</li>
+    <li>Grupos que removem quem questiona resultados ou mostram apenas acertos.</li>
+    <li>Perfis que se apresentam como “funcionários” do jogo ou da desenvolvedora.</li>
+    <li>Links encurtados que levam a páginas de cadastro com coleta de documentos.</li>
+  </ul>
+  <p>
+    Para conferir a identidade de um app, use a ficha do guia <a href="/aplicativo/">Aplicativo Aviator</a>.
+  </p>
+
+  <Disclosure variant="risk" />
+
+  <Faq>
+    <FaqItem question="Existe predictor confiável?">
+      <p>
+        Não há evidência apresentada de que algum predictor consiga antecipar rodadas. Para ser considerado confiável,
+        ele precisaria de teste independente com amostra completa e replicável — algo que essas ofertas não costumam
+        apresentar.
+      </p>
+    </FaqItem>
+    <FaqItem question="Prints de acertos comprovam eficácia?">
+      <p>
+        Não. Prints mostram resultados selecionados depois do fato e podem ser editados. Sem o registro de todas as
+        previsões — incluindo as erradas — não há como medir eficácia.
+      </p>
+    </FaqItem>
+    <FaqItem question="O que fazer se pedirem dados da conta?">
+      <p>
+        Não envie senha, código de verificação ou documentos. Se já compartilhou, troque as senhas, avise seu banco pelos
+        canais oficiais e registre a ocorrência na polícia. Golpes envolvendo dinheiro devem ser documentados com prints
+        e comprovantes.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <RelatedPages
+      items={[
+        { key: 'probabilidades', anchor: 'probabilidades Aviator', note: 'RTP, variância e falácia do apostador.' },
+        { key: 'aplicativo', note: 'Ficha para verificar publicador, pacote e permissões.' },
+        { key: 'seguranca', note: 'Situação regulatória e sinais de fraude.' },
+      ]}
+    />
+    <SourceList sources={[SOURCES.mp1394, SOURCES.playProtect]} />
+  </Fragment>
+</PageLayout>

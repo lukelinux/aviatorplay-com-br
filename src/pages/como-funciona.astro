@@ -1,0 +1,125 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import InfoCta from '../components/InfoCta.astro';
+import Faq from '../components/Faq.astro';
+import FaqItem from '../components/FaqItem.astro';
+import DataTable from '../components/DataTable.astro';
+import Disclosure from '../components/Disclosure.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import SourceList from '../components/SourceList.astro';
+import { PAGES } from '../data/pages';
+import { SOURCES } from '../data/sources';
+
+const page = PAGES.comoFunciona;
+---
+
+<PageLayout page={page} reviewNeeded="técnica">
+  <DirectAnswer slot="lead">
+    <p>
+      <strong>O multiplicador pode encerrar a rodada antes de qualquer retorno.</strong> No Aviator, cada rodada começa,
+      um multiplicador cresce e, em um ponto aleatório, a rodada termina. Quem não encerrou a participação antes desse
+      ponto perde o valor apostado. Observar rodadas anteriores não permite saber quando a próxima vai terminar.
+    </p>
+  </DirectAnswer>
+
+  <p>
+    Este guia explica a mecânica em linguagem neutra, sem valores reais, sem passo a passo de aposta e sem estratégias.
+    O objetivo é entender o que acontece em uma rodada e por que o formato do jogo não oferece garantia de retorno. A
+    documentação técnica primária da desenvolvedora não foi obtida pela nossa equipe; por isso, não publicamos
+    parâmetros específicos (tempos, limites ou percentuais).
+  </p>
+
+  <h2>Como funciona uma rodada?</h2>
+  <p>
+    <strong>Uma rodada tem três fases: início, crescimento do multiplicador e encerramento.</strong> A figura acima
+    resume essas fases de forma conceitual.
+  </p>
+  <ol>
+    <li><strong>Início:</strong> antes de a rodada começar, as participações são registradas. Nesse momento ninguém sabe em que ponto a rodada vai terminar.</li>
+    <li><strong>Crescimento:</strong> o avião “decola” e o multiplicador aumenta continuamente na tela. O aumento é visual e contínuo, mas o ponto em que ele para é definido por um processo aleatório.</li>
+    <li><strong>Encerramento:</strong> em um ponto imprevisível, o avião “sai” da tela e a rodada termina. Participações ainda abertas nesse instante são perdidas.</li>
+  </ol>
+
+  <h3>O que acontece quando a rodada termina?</h3>
+  <p>
+    Quando a rodada termina, o resultado está fechado: quem havia encerrado a participação antes recebe o valor
+    correspondente ao multiplicador daquele momento; quem não encerrou perde o valor apostado. Em seguida, uma nova
+    rodada começa, independente da anterior no modelo descrito para jogos on-line, em que o resultado depende de um
+    gerador aleatório.
+  </p>
+
+  <h2>O que significa multiplicador?</h2>
+  <p>
+    <strong>Multiplicador é o fator que indica quanto o valor apostado seria multiplicado se a participação fosse
+    encerrada naquele instante.</strong> Ele é parte da mecânica visual da rodada — não é uma probabilidade, não é uma
+    previsão e não representa lucro garantido.
+  </p>
+  <p>
+    Uma confusão comum é tratar um multiplicador alto como “chance maior” de ganho. É o contrário que importa: quanto
+    mais tempo se espera, maior o risco de a rodada terminar antes. A legislação brasileira usa a mesma ideia ao definir
+    aposta de quota fixa como o ato de colocar um valor em risco na expectativa de um prêmio definido por um “fator de
+    multiplicação” (MP nº 1.394/2026, art. 3º).
+  </p>
+  <DataTable
+    caption="Glossário da rodada"
+    headers={['Termo', 'O que significa', 'O que não significa']}
+    rows={[
+      ['Rodada', 'Ciclo completo: início, crescimento do multiplicador e encerramento.', 'Uma sequência ligada às rodadas anteriores.'],
+      ['Multiplicador', 'Fator exibido na tela enquanto a rodada está em andamento.', 'Probabilidade de ganho ou indicação de lucro.'],
+      ['Encerramento (crash)', 'Momento aleatório em que a rodada termina.', 'Um ponto que possa ser calculado a partir do histórico.'],
+      ['Aleatoriedade', 'Resultado definido por um gerador randômico, segundo a definição legal de jogo on-line.', 'Ausência de regras: as regras existem, mas o resultado não é previsível.'],
+      ['Histórico de rodadas', 'Registro de resultados já ocorridos.', 'Ferramenta de previsão da próxima rodada.'],
+    ]}
+    note="Glossário editorial do AviatorPlay. Definição de jogo on-line conforme o art. 3º da MP nº 1.394/2026."
+  />
+
+  <h2>Por que não há garantia de retorno?</h2>
+  <p>
+    <strong>Não há garantia de retorno porque o ponto de encerramento de cada rodada é aleatório e a participação pode
+    ser perdida integralmente.</strong> Nenhuma observação de rodadas passadas muda isso.
+  </p>
+  <p>
+    Observar o histórico é diferente de prever. Ver que várias rodadas terminaram cedo não torna “mais provável” que a
+    próxima vá longe — essa intuição é conhecida como falácia do apostador. O mesmo vale para simuladores, modos de
+    treino e vídeos: mostram como a tela se comporta, mas não informam o resultado de uma rodada real. Os conceitos de
+    RTP, variância e valor esperado estão explicados nas <a href="/probabilidades/">probabilidades do Aviator</a>.
+  </p>
+  <InfoCta href="/probabilidades/" label="Entenda as probabilidades" text="Por que sequências não garantem resultados e o que o RTP realmente mede." />
+
+  <Disclosure variant="risk" />
+
+  <Faq>
+    <FaqItem question="É possível prever uma rodada?">
+      <p>
+        Não há evidência apresentada de que uma rodada possa ser prevista. O ponto de encerramento é definido por um
+        processo aleatório; padrões percebidos no histórico não indicam o próximo resultado. Ferramentas que prometem
+        previsões são analisadas no guia <a href="/robos-e-sinais/">Robôs e sinais Aviator funcionam?</a>.
+      </p>
+    </FaqItem>
+    <FaqItem question="Um simulador prova como será uma rodada real?">
+      <p>
+        Não. Um simulador pode imitar a aparência da rodada, mas não reproduz nem antecipa o resultado de uma rodada real.
+        Desempenho em simulação não comprova nada sobre rodadas futuras.
+      </p>
+    </FaqItem>
+    <FaqItem question="O multiplicador indica chance de ganho?">
+      <p>
+        Não. O multiplicador mostra o fator aplicado se a participação fosse encerrada naquele instante. Ele não informa
+        a probabilidade de a rodada continuar, e esperar por um multiplicador maior aumenta o risco de perder o valor
+        apostado.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <RelatedPages
+      items={[
+        { key: 'probabilidades', anchor: 'probabilidades Aviator', note: 'RTP, variância e por que sequências não garantem resultados.' },
+        { key: 'seguranca', note: 'Situação regulatória no Brasil e como reconhecer fraudes.' },
+        { key: 'jogoResponsavel', note: 'Sinais de alerta e onde buscar apoio.' },
+      ]}
+    />
+    <SourceList sources={[SOURCES.mp1394, SOURCES.senacon]} />
+  </Fragment>
+</PageLayout>

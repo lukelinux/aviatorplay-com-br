@@ -1,0 +1,62 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import { PAGES } from '../data/pages';
+import { CONTACT } from '../data/site';
+
+const page = PAGES.contato;
+---
+
+<PageLayout page={page}>
+  <DirectAnswer slot="lead" label="Em resumo">
+    <p>
+      <strong>Esta página reúne o contato editorial do AviatorPlay, para dúvidas sobre os conteúdos, pedidos de correção
+      e solicitações de privacidade.</strong> Não prestamos suporte a contas, pagamentos ou plataformas de apostas.
+    </p>
+  </DirectAnswer>
+
+  <h2>Como entrar em contato com a equipe editorial?</h2>
+  {CONTACT.email ? (
+    <p>
+      Escreva para <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> informando o assunto: dúvida editorial,
+      correção ou privacidade.
+    </p>
+  ) : (
+    <div class="callout callout-pending">
+      <p class="callout-title">Canal editorial em configuração</p>
+      <p>
+        O endereço de contato será publicado nesta página assim que estiver ativo e testado. Preferimos não divulgar um
+        canal que ainda não é monitorado.
+      </p>
+    </div>
+  )}
+
+  <h2>Como solicitar correção de uma informação?</h2>
+  <p>Para agilizar a análise, inclua:</p>
+  <ul class="checklist">
+    <li>o endereço (URL) da página;</li>
+    <li>o trecho que precisa de correção;</li>
+    <li>o motivo e, se possível, a fonte que embasa a correção.</li>
+  </ul>
+  <p>
+    <strong>Não envie senhas, códigos de verificação, documentos pessoais ou dados bancários.</strong> Nunca pedimos
+    esse tipo de informação. O processo de análise está descrito na <a href="/politica-editorial/">política editorial</a>.
+  </p>
+
+  <h2>Quais solicitações não atendemos?</h2>
+  <ul>
+    <li>Suporte, saques, depósitos ou recuperação de contas em plataformas de apostas.</li>
+    <li>Pedidos de “sinais”, robôs, previsões ou indicações de onde apostar.</li>
+    <li>Propostas de publicidade, links patrocinados ou parcerias com empresas de apostas.</li>
+  </ul>
+  <p>
+    Se você foi vítima de golpe, procure seu banco pelos canais oficiais e registre boletim de ocorrência. Veja também
+    <a href="/seguranca/">Aviator é confiável?</a>.
+  </p>
+
+  <h2>Como tratamos os dados do contato?</h2>
+  <p>
+    Os dados enviados em um contato serão usados apenas para responder à solicitação. As regras de tratamento estão na
+    <a href="/privacidade/">política de privacidade</a>.
+  </p>
+</PageLayout>

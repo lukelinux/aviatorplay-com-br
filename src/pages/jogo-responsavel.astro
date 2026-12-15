@@ -1,0 +1,131 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import InfoCta from '../components/InfoCta.astro';
+import Faq from '../components/Faq.astro';
+import FaqItem from '../components/FaqItem.astro';
+import DataTable from '../components/DataTable.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import SourceList from '../components/SourceList.astro';
+import { PAGES } from '../data/pages';
+import { SOURCES } from '../data/sources';
+
+const page = PAGES.jogoResponsavel;
+---
+
+<PageLayout page={page} reviewNeeded="saúde e prevenção" showDisclosure={false}>
+  <DirectAnswer slot="lead">
+    <p>
+      <strong>Apostas podem causar danos financeiros e emocionais.</strong> Perder o controle do tempo ou do dinheiro,
+      apostar para recuperar perdas e esconder o hábito de pessoas próximas são sinais de alerta. Você não precisa
+      esperar uma situação extrema para pedir ajuda: conversar com alguém de confiança e procurar a rede de saúde são
+      passos possíveis hoje. Se estiver em sofrimento, o CVV atende gratuitamente pelo telefone 188, 24 horas por dia.
+    </p>
+  </DirectAnswer>
+
+  <p>
+    Esta página reúne orientações gerais de prevenção para adultos e familiares. Ela não substitui avaliação de um
+    profissional de saúde e não faz diagnóstico. Os canais indicados foram conferidos em fontes oficiais na data
+    informada.
+  </p>
+
+  <h2>Quais são os sinais de alerta?</h2>
+  <p>
+    <strong>Os principais sinais de alerta são a perda de controle, a tentativa de recuperar perdas apostando mais e o
+    impacto do jogo nas finanças, no humor e nas relações.</strong> Um sinal isolado não define um problema, mas a
+    repetição merece atenção — e uma conversa com um profissional.
+  </p>
+  <h3>Perda de controle</h3>
+  <ul class="checklist">
+    <li>Apostar mais tempo ou mais dinheiro do que havia decidido.</li>
+    <li>Tentar parar ou diminuir e não conseguir.</li>
+    <li>Pensar no jogo com frequência, mesmo durante o trabalho, os estudos ou o descanso.</li>
+  </ul>
+  <h3>Tentativa de recuperar perdas</h3>
+  <ul class="checklist">
+    <li>Voltar a apostar para “recuperar” o que perdeu.</li>
+    <li>Aumentar valores depois de perder, na expectativa de uma virada.</li>
+  </ul>
+  <h3>Impacto financeiro e emocional</h3>
+  <ul class="checklist">
+    <li>Usar dinheiro de contas essenciais, pegar empréstimos ou vender bens para apostar.</li>
+    <li>Esconder o hábito ou mentir sobre valores para pessoas próximas.</li>
+    <li>Ansiedade, irritação, culpa ou tristeza ligadas ao jogo.</li>
+  </ul>
+
+  <h2>Como buscar apoio?</h2>
+  <p>
+    <strong>Busque apoio em alguém de confiança e na rede pública de saúde; em sofrimento intenso, ligue para o CVV
+    (188).</strong> Pedir ajuda é uma decisão de cuidado, não de fraqueza.
+  </p>
+  <h3>Apoio de alguém de confiança</h3>
+  <p>
+    Contar a um familiar ou amigo reduz o isolamento e ajuda a criar barreiras práticas, como deixar o controle de
+    cartões com outra pessoa por um período. Escolha um momento calmo e diga o que está acontecendo sem precisar
+    detalhar valores logo de início.
+  </p>
+  <h3>Atendimento de saúde e canais públicos confirmados</h3>
+  <DataTable
+    caption="Canais de apoio verificados"
+    headers={['Canal', 'O que oferece', 'Como acessar']}
+    rows={[
+      ['CVV — Centro de Valorização da Vida', 'Apoio emocional gratuito e sigiloso, 24 horas', 'Telefone 188, chat e e-mail (cvv.org.br)'],
+      ['Unidade Básica de Saúde (UBS) e CAPS — SUS', 'Atenção em saúde mental na rede pública', 'Procure a UBS mais próxima ou um Centro de Atenção Psicossocial'],
+      ['SAMU', 'Emergência médica, inclusive quando há risco à vida', 'Telefone 192'],
+    ]}
+    note="CVV e CAPS conferidos nas fontes oficiais em 15/12/2026. Revisão por profissional de saúde pendente."
+  />
+
+  <h2>Como proteger suas finanças?</h2>
+  <p>
+    <strong>Proteja suas finanças priorizando despesas essenciais e não tentando recuperar perdas com novas
+    apostas.</strong> Algumas medidas práticas:
+  </p>
+  <ul>
+    <li>Pague primeiro moradia, alimentação, saúde e contas fixas.</li>
+    <li>Não use crédito, cheque especial ou empréstimos para apostar.</li>
+    <li>Reduza a exposição: remova apps e atalhos, bloqueie sites e silencie grupos que incentivem apostas.</li>
+    <li>Peça a alguém de confiança para acompanhar seu orçamento por um tempo.</li>
+    <li>Se houver dívidas, procure seu banco para renegociar e desconfie de quem prometa “resolver” cobrando adiantado.</li>
+  </ul>
+  <p>
+    Lembre-se: desde a MP nº 1.394/2026, a oferta de apostas de quota fixa é proibida no Brasil. Plataformas que
+    continuam oferecendo apostas operam sem autorização e sem as obrigações de proteção ao apostador — veja
+    <a href="/seguranca/">Aviator é confiável?</a>.
+  </p>
+  <InfoCta href={SOURCES.spaJogoResponsavel.url} external label="Consultar orientações oficiais" text="A Secretaria de Prêmios e Apostas do Ministério da Fazenda mantém a página oficial de Jogo Responsável." />
+
+  <Faq>
+    <FaqItem question="Quando buscar ajuda?">
+      <p>
+        Assim que o jogo começar a preocupar você ou alguém próximo — não é preciso esperar dívidas ou uma crise. Se
+        houver pensamentos de se machucar, ligue imediatamente para o CVV (188) ou para o SAMU (192).
+      </p>
+    </FaqItem>
+    <FaqItem question="Como conversar com alguém preocupado?">
+      <p>
+        Escolha um momento tranquilo, fale do que você observou e de como se sente, sem acusações. Ouça mais do que fala
+        e ofereça companhia para buscar atendimento. Evite assumir dívidas sem um plano combinado.
+      </p>
+    </FaqItem>
+    <FaqItem question="Onde encontrar informação pública sobre prevenção?">
+      <p>
+        Na página de <a href={SOURCES.spaJogoResponsavel.url} rel="noopener" target="_blank">Jogo Responsável da
+        Secretaria de Prêmios e Apostas</a> e, para atendimento em saúde mental, na página dos
+        <a href={SOURCES.caps.url} rel="noopener" target="_blank">Centros de Atenção Psicossocial do Ministério da
+        Saúde</a>.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <RelatedPages
+      items={[
+        { key: 'probabilidades', note: 'Por que não existe forma de transformar o jogo em renda.' },
+        { key: 'seguranca', note: 'Situação legal e como reconhecer fraudes.' },
+        { key: 'robos', note: 'Promessas de ganho fácil e sinais de golpe.' },
+      ]}
+    />
+    <SourceList sources={[SOURCES.spaJogoResponsavel, SOURCES.cvv, SOURCES.caps, SOURCES.mp1394]} />
+  </Fragment>
+</PageLayout>

@@ -1,0 +1,26 @@
+---
+/** Aviso de independência e de risco exibido nas páginas editoriais. */
+interface Props {
+  variant?: 'independence' | 'risk';
+}
+const { variant = 'independence' } = Astro.props;
+---
+
+{variant === 'independence' ? (
+  <div class="disclosure" role="note">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6l-9-4Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg>
+    <p>
+      <strong>Site independente.</strong> O AviatorPlay não é o site oficial do jogo, não tem vínculo com a
+      desenvolvedora nem com operadores e não oferece apostas, cadastro, download ou bônus. Conteúdo informativo para
+      adultos.
+    </p>
+  </div>
+) : (
+  <div class="disclosure disclosure-risk" role="note">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z"/></svg>
+    <p>
+      <strong>Atenção:</strong> apostas envolvem risco real de perda e podem causar danos financeiros e emocionais.
+      Se o jogo está afetando sua vida, veja <a href="/jogo-responsavel/">como buscar apoio</a>.
+    </p>
+  </div>
+)}

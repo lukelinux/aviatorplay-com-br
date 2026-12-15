@@ -1,0 +1,61 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import InfoCta from '../components/InfoCta.astro';
+import { PAGES } from '../data/pages';
+import { SITE } from '../data/site';
+import { formatDatePtBr } from '../utils/seo';
+
+const page = PAGES.termos;
+---
+
+<PageLayout page={page}>
+  <DirectAnswer slot="lead" label="Em resumo">
+    <p>
+      <strong>O AviatorPlay é um site informativo para adultos, sem operação de apostas.</strong> Você pode ler e
+      compartilhar os conteúdos com atribuição; as informações não substituem orientação jurídica, financeira ou de
+      saúde, e links externos levam a sites de terceiros.
+    </p>
+  </DirectAnswer>
+
+  <div class="callout callout-warn">
+    <p class="callout-title">Versão sujeita a revisão jurídica</p>
+    <p>
+      Estes termos refletem a operação editorial atual e estão pendentes de revisão por assessoria jurídica e da
+      identificação formal do responsável pelo site.
+    </p>
+  </div>
+
+  <h2>Qual é a finalidade do AviatorPlay?</h2>
+  <p>
+    O site publica conteúdo editorial e educativo sobre o jogo Aviator, seus riscos, a situação regulatória no Brasil e
+    a prevenção de danos. O AviatorPlay não é casa de apostas, não intermedeia apostas, não oferece cadastro, download,
+    bônus ou ofertas, e não tem vínculo com a desenvolvedora do jogo ou com operadores. O conteúdo é destinado a
+    maiores de 18 anos.
+  </p>
+
+  <h2>Quais são as condições de utilização?</h2>
+  <ul>
+    <li><strong>Uso do conteúdo:</strong> você pode ler, citar trechos e compartilhar links, indicando o AviatorPlay como fonte. A reprodução integral de textos depende de autorização.</li>
+    <li><strong>Propriedade intelectual:</strong> textos, ilustrações e a identidade visual do AviatorPlay são originais do projeto. Nomes de jogos, empresas e órgãos citados pertencem aos respectivos titulares e são mencionados apenas para fins informativos.</li>
+    <li><strong>Conduta:</strong> não é permitido usar o site para enganar terceiros, por exemplo apresentando-o como site oficial do jogo ou de qualquer operador.</li>
+    <li><strong>Natureza da informação:</strong> os conteúdos são gerais, com data de versão e fontes indicadas. Eles não constituem parecer jurídico, recomendação financeira ou orientação de saúde individual.</li>
+  </ul>
+
+  <h2>Como tratamos informações e links de terceiros?</h2>
+  <p>
+    Citamos e linkamos fontes externas — principalmente órgãos públicos — para que você possa conferir as informações.
+    Não controlamos o conteúdo desses sites, que podem mudar depois da nossa consulta; por isso registramos a data de
+    cada consulta. O site não contém links comerciais, de afiliados ou patrocinados.
+  </p>
+
+  <h2>Como solicitar informações ou correções?</h2>
+  <p>
+    Dúvidas sobre estes termos e pedidos de correção seguem as orientações da página de <a href="/contato/">contato</a>.
+    Alterações nestes termos serão publicadas nesta página com a nova data de vigência.
+  </p>
+  <p>
+    Vigência: versão de <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>.
+  </p>
+  <InfoCta href="/contato/" label="Fale com a equipe editorial" />
+</PageLayout>

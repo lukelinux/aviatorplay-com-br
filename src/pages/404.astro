@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGES, GUIDE_ORDER } from '../data/pages';
+---
+
+<BaseLayout
+  title="Página não encontrada | AviatorPlay"
+  description="O endereço acessado não existe no AviatorPlay. Veja os guias disponíveis."
+  path="/404/"
+  noindex
+>
+  <div class="container narrow notfound prose">
+    <p class="notfound-code">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p>
+      O endereço acessado não existe ou não faz mais parte do AviatorPlay. Este domínio já hospedou outro site no
+      passado; os conteúdos antigos não foram mantidos.
+    </p>
+    <p>Você pode voltar à <a href="/">página inicial</a> ou ir direto a um dos guias:</p>
+    <ul>
+      {GUIDE_ORDER.map((k) => <li><a href={PAGES[k].path}>{PAGES[k].h1}</a></li>)}
+    </ul>
+  </div>
+</BaseLayout>

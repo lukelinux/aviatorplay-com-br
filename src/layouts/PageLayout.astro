@@ -1,0 +1,62 @@
+---
+/**
+ * Layout das páginas editoriais (guias) e institucionais: breadcrumb visível,
+ * H1 aprovado, resposta direta, bloco editorial, conteúdo, relacionadas e fontes.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EditorialInfo from '../components/EditorialInfo.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Figure from '../components/Figure.astro';
+import { SITE } from '../data/site';
+import type { PageEntry } from '../data/pages';
+import { articleSchema, breadcrumbSchema, graph, webPageSchema, websiteSchema, type Crumb } from '../utils/seo';
+
+interface Props {
+  page: PageEntry;
+  reviewNeeded?: string;
+  /** Exibe o aviso de independência (guias). */
+  showDisclosure?: boolean;
+}
+const { page, reviewNeeded, showDisclosure = page.kind === 'guide' } = Astro.props;
+
+const crumbs: Crumb[] = [
+  { name: 'AviatorPlay', path: '/' },
+  { name: page.breadcrumb ?? page.h1, path: page.path },
+];
+
+const isGuide = page.kind === 'guide';
+const schema = isGuide
+  ? graph(websiteSchema(), articleSchema(page), breadcrumbSchema(crumbs))
+  : graph(websiteSchema(), webPageSchema(page, { hasBreadcrumb: true }), breadcrumbSchema(crumbs));
+---
+
+<BaseLayout
+  title={page.seoTitle}
+  description={page.description}
+  path={page.path}
+  ogType={isGuide ? 'article' : 'website'}
+  schema={schema}
+  modified={SITE.contentVersionDate}
+>
+  <div class={`page-hero ${isGuide ? 'page-hero-guide' : 'page-hero-inst'}`}>
+    <div class="container narrow">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{page.h1}</h1>
+      <slot name="lead" />
+    </div>
+  </div>
+
+  <article class="container narrow prose">
+    <EditorialInfo reviewNeeded={reviewNeeded} />
+    {showDisclosure && <Disclosure />}
+    {page.image && (
+      <Figure src={page.image.src} alt={page.image.alt} width={page.image.width} height={page.image.height} priority={false} />
+    )}
+    <slot />
+  </article>
+
+  <div class="container narrow page-after">
+    <slot name="after" />
+  </div>
+</BaseLayout>

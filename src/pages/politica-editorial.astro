@@ -1,0 +1,84 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import DataTable from '../components/DataTable.astro';
+import InfoCta from '../components/InfoCta.astro';
+import { PAGES } from '../data/pages';
+import { SITE } from '../data/site';
+import { formatDatePtBr } from '../utils/seo';
+
+const page = PAGES.politicaEditorial;
+---
+
+<PageLayout page={page}>
+  <DirectAnswer slot="lead" label="Em resumo">
+    <p>
+      <strong>O AviatorPlay publica apenas informações sustentadas por fontes verificáveis, prioriza documentos oficiais,
+      registra a data de cada consulta e corrige erros confirmados.</strong> Não aceitamos patrocínio, links de afiliados
+      ou pagamentos de empresas do setor de apostas.
+    </p>
+  </DirectAnswer>
+
+  <h2>Como escolhemos e verificamos as fontes?</h2>
+  <p>Seguimos uma ordem de prioridade:</p>
+  <ol>
+    <li><strong>Atos normativos e órgãos públicos:</strong> leis, medidas provisórias, portarias e comunicados oficiais (Planalto, Diário Oficial, ministérios).</li>
+    <li><strong>Documentos originais:</strong> páginas e documentos publicados pela própria entidade citada.</li>
+    <li><strong>Especialistas identificados:</strong> somente com nome, função e consentimento.</li>
+  </ol>
+  <p>
+    Cada fonte é registrada com o órgão, o título, a data do documento e a data em que a consultamos. Não fazemos
+    inferências além do que a fonte afirma: uma investigação noticiada, por exemplo, é descrita como investigação, não
+    como condenação. Quando não encontramos fonte primária — como no caso do percentual de RTP do Aviator —, não
+    publicamos o dado.
+  </p>
+
+  <h2>Como funciona a revisão editorial?</h2>
+  <p>
+    Os textos desta versão foram redigidos com apoio de ferramentas de inteligência artificial e conferidos contra as
+    fontes citadas. A revisão humana especializada, descrita abaixo, é etapa obrigatória do nosso processo e está
+    pendente: os revisores ainda não foram definidos.
+  </p>
+  <h3>Revisão técnica</h3>
+  <p>
+    Conteúdos sobre probabilidade, RTP e funcionamento do jogo devem ser revisados por pessoa com formação quantitativa,
+    que confere definições, exemplos e cálculos.
+  </p>
+  <h3>Revisão jurídica</h3>
+  <p>
+    Conteúdos sobre legislação, privacidade e termos de uso devem ser revisados por profissional do direito, que confere
+    a vigência e o alcance das normas citadas na data da publicação.
+  </p>
+  <h3>Conflitos de interesse</h3>
+  <p>
+    Autores e revisores declaram vínculos com empresas do setor antes de participar. Pessoas com vínculo comercial
+    ativo com operadores ou desenvolvedoras não revisam conteúdos sobre essas empresas.
+  </p>
+
+  <h2>Quando atualizamos as páginas?</h2>
+  <p>Revisamos uma página quando ocorre qualquer um destes gatilhos:</p>
+  <ul>
+    <li>alteração normativa (nova lei, conversão ou perda de eficácia de medida provisória, nova portaria);</li>
+    <li>erro confirmado, apontado por leitores ou pela equipe;</li>
+    <li>fonte citada removida, alterada ou desatualizada;</li>
+    <li>mudança na identidade de empresas ou produtos citados.</li>
+  </ul>
+  <p>
+    Cada página mostra a data da versão do texto e a data de consulta das fontes. Versão atual:
+    <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>.
+  </p>
+
+  <h2>Como tratamos erros e solicitações de correção?</h2>
+  <p>
+    Pedidos de correção são recebidos pelo canal indicado na página de <a href="/contato/">contato</a>. Cada pedido é
+    conferido contra a fonte indicada; se o erro for confirmado, corrigimos o texto, atualizamos a data da versão e
+    registramos correções substanciais no histórico abaixo.
+  </p>
+  <DataTable
+    caption="Histórico de correções substanciais"
+    headers={['Data', 'Página', 'Correção']}
+    rows={[['—', '—', 'Nenhuma correção substancial registrada até esta versão.']]}
+    rowHeaders={false}
+  />
+  <InfoCta href="/contato/" label="Solicite uma correção" />
+</PageLayout>

@@ -1,0 +1,153 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import InfoCta from '../components/InfoCta.astro';
+import Faq from '../components/Faq.astro';
+import FaqItem from '../components/FaqItem.astro';
+import DataTable from '../components/DataTable.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import SourceList from '../components/SourceList.astro';
+import { PAGES } from '../data/pages';
+import { SOURCES } from '../data/sources';
+
+const page = PAGES.seguranca;
+---
+
+<PageLayout page={page} reviewNeeded="jurídica">
+  <DirectAnswer slot="lead">
+    <p>
+      <strong>A segurança não pode ser inferida pelo nome do jogo ou pela presença em uma loja.</strong> No Brasil, a
+      Medida Provisória nº 1.394, de 25 de setembro de 2026, proibiu a exploração, a oferta, a intermediação e a
+      publicidade de apostas de quota fixa, inclusive em jogos on-line. Além disso, a desenvolvedora do Aviator é alvo de
+      averiguação preliminar da Senacon — o que não equivale a uma condenação. Confira abaixo as fontes e as datas.
+    </p>
+  </DirectAnswer>
+
+  <div class="callout callout-warn">
+    <p class="callout-title">Este conteúdo não é parecer jurídico</p>
+    <p>
+      Resumimos documentos públicos oficiais com a data de consulta. A situação normativa pode mudar: medidas provisórias
+      têm força de lei desde a publicação, mas dependem de apreciação do Congresso Nacional. A revisão jurídica
+      especializada deste guia está pendente.
+    </p>
+  </div>
+
+  <h2>Qual é a situação legal?</h2>
+  <p>
+    <strong>Desde 25 de setembro de 2026, a MP nº 1.394 proíbe, em todo o território nacional, a exploração, a oferta, a
+    intermediação e a publicidade de loterias de aposta de quota fixa.</strong> A proibição abrange expressamente as
+    apostas “sobre eventos virtuais de jogos on-line” (art. 1º, § 1º) e alcança também agentes sediados no exterior que
+    ofereçam apostas a pessoas no Brasil.
+  </p>
+  <p>
+    A MP determinou que os operadores tornassem indisponíveis seus sites e aplicativos de apostas, inclusive em lojas
+    virtuais, dez dias após a publicação (art. 7º), e que as autorizações concedidas com base na Lei nº 14.790/2023 fossem
+    extintas ao fim de trinta dias (art. 4º). Isso ajuda a explicar buscas como “aviator fora do ar”: plataformas
+    autorizadas tiveram de encerrar a oferta. Quem continua oferecendo o jogo no Brasil o faz sem autorização.
+  </p>
+
+  <h3>Fontes públicas e data de consulta</h3>
+  <DataTable
+    caption="Linha do tempo das fontes oficiais"
+    headers={['Data', 'Ato ou fato', 'Órgão', 'Situação na consulta', 'Implicação']}
+    rows={[
+      ['29/12/2023', 'Lei nº 14.790 — regulamentou as apostas de quota fixa', 'Presidência da República', 'Alterada pela MP nº 1.394/2026', 'Base das autorizações que a MP extinguiu'],
+      ['31/07/2024', 'Portaria SPA/MF nº 1.231 — regras de jogo responsável e publicidade', 'Ministério da Fazenda (SPA)', 'Consolidada com alterações posteriores', 'Normas de proteção ao apostador no regime anterior'],
+      ['14/07/2026', 'Averiguação preliminar contra a Spribe OÜ', 'MJSP — Senacon', 'Procedimento preliminar, sem conclusão (notícia atualizada em 26/10/2026)', 'Não estabelece culpa'],
+      ['25/09/2026', 'MP nº 1.394 — proibição das apostas de quota fixa', 'Presidência da República', 'Publicada; depende de apreciação do Congresso', 'Oferta e publicidade proibidas no país'],
+      ['+10 dias', 'Indisponibilização de sites e apps (art. 7º)', 'Determinação da MP', 'Prazo contado da publicação', 'Apps de apostas fora das lojas'],
+      ['+30 dias', 'Extinção das autorizações (art. 4º)', 'Determinação da MP', 'Prazo contado da publicação', 'Nenhum operador autorizado'],
+      ['03/12/2026', 'Aviso da SPA sobre a MP na página de Jogo Responsável', 'Ministério da Fazenda (SPA)', 'Página atualizada', 'Confirma a proibição em fonte oficial'],
+    ]}
+    note="Todas as fontes foram consultadas em 15/12/2026. Lacunas: tramitação da MP no Congresso não verificada nesta versão; revisão jurídica pendente."
+  />
+
+  <h3>Diferença entre produto e autorização de operador</h3>
+  <p>
+    O jogo (produto), a empresa que o desenvolve e a empresa que o oferece ao público são coisas diferentes. Antes da MP,
+    a autorização era concedida a operadores, não a jogos. Hoje, com as autorizações extintas, nenhum desses elementos —
+    nome conhecido, popularidade ou presença em loja — torna a oferta de apostas legal ou segura. Também não existe um
+    “site oficial do Aviator” que ofereça apostas legalmente no Brasil.
+  </p>
+
+  <h2>O que investigou a Senacon?</h2>
+  <p>
+    <strong>A Senacon instaurou, em 14 de julho de 2026, uma averiguação preliminar para apurar se a Spribe OÜ,
+    desenvolvedora do Aviator, adotava mecanismos para impedir a oferta do jogo por operadores não autorizados no
+    Brasil.</strong> Segundo o MJSP, o procedimento partiu de representação do MPDFT, que apontou indícios de
+    disponibilização do jogo em plataformas sem autorização.
+  </p>
+  <p>
+    A Senacon requisitou informações sobre monitoramento, remoção de conteúdo, governança e intermediários autorizados, e
+    encaminhou o caso à Secretaria Nacional de Direitos Digitais. O próprio ministério ressaltou que a instauração
+    <strong>não representa conclusão</strong> sobre a existência de infração, com garantia de contraditório e ampla
+    defesa. Em resumo:
+  </p>
+  <ul>
+    <li><strong>Investigação:</strong> existe uma averiguação preliminar, noticiada oficialmente.</li>
+    <li><strong>Alegações:</strong> indícios de oferta do jogo em plataformas não autorizadas, apontados pelo MPDFT.</li>
+    <li><strong>Conclusão:</strong> não publicada até a data da nossa consulta.</li>
+    <li><strong>Decisão definitiva:</strong> inexistente nas fontes consultadas.</li>
+  </ul>
+
+  <h2>Como reconhecer fraude?</h2>
+  <p>
+    <strong>Reconheça fraude pela combinação de identidade não verificável, pedido de dados ou dinheiro e pressão de
+    tempo.</strong> O nome do jogo, a quantidade de seguidores ou a presença em uma lista de buscas não provam nada.
+  </p>
+  <h3>Domínio e identidade</h3>
+  <ul class="checklist">
+    <li>O site se apresenta como “oficial”, mas não identifica empresa, endereço ou responsável.</li>
+    <li>O domínio imita marcas conhecidas com letras trocadas ou extensões incomuns.</li>
+    <li>Perfis em redes sociais afirmam representar o jogo sem qualquer confirmação independente.</li>
+  </ul>
+  <h3>Solicitações de dados, pagamentos e urgência</h3>
+  <ul class="checklist">
+    <li>Pedido de depósito, “taxa de liberação” ou pagamento para sacar valores.</li>
+    <li>Pedido de senha, código de SMS, foto de documento ou acesso remoto ao aparelho.</li>
+    <li>Prazos curtos e ameaças de perder saldo ou “bônus”.</li>
+  </ul>
+  <p>
+    Sobre valores que estavam em plataformas autorizadas: a MP prevê a restituição integral de saldos e de apostas em
+    aberto aos apostadores, por meio das instituições financeiras que mantinham as contas transacionais (arts. 7º a 9º).
+    Desconfie de quem cobre qualquer taxa para “liberar” esses valores. Verifique o
+    <a href="/aplicativo/">aplicativo Aviator</a> com a ficha de identificação antes de fornecer qualquer dado.
+  </p>
+  <InfoCta href="/jogo-responsavel/" label="Veja orientações de prevenção de danos" text="Apostas podem causar danos financeiros e emocionais. Saiba reconhecer sinais de alerta e onde buscar apoio." />
+
+  <Faq>
+    <FaqItem question="O jogo é autorizado no Brasil?">
+      <p>
+        Desde a MP nº 1.394/2026, a exploração, a oferta e a publicidade de apostas de quota fixa, incluindo jogos
+        on-line, são proibidas no Brasil, e as autorizações anteriores foram extintas. A situação deve ser revalidada nas
+        fontes oficiais, já que a MP depende de apreciação do Congresso.
+      </p>
+    </FaqItem>
+    <FaqItem question="AviatorPlay é uma casa de apostas?">
+      <p>
+        Não. O AviatorPlay é um site editorial independente: não oferece apostas, cadastro, download nem bônus, e não tem
+        vínculo com a desenvolvedora ou com operadores. Veja <a href="/sobre/">Sobre o AviatorPlay</a>.
+      </p>
+    </FaqItem>
+    <FaqItem question="O que fazer diante de uma suspeita de fraude?">
+      <p>
+        Interrompa o contato, não envie dinheiro nem dados, guarde prints e comprovantes e procure seu banco pelos canais
+        oficiais. Registre boletim de ocorrência. Para problemas de consumo com empresas identificadas, o
+        <a href={SOURCES.consumidorGov.url} rel="noopener" target="_blank">Consumidor.gov.br</a> é um canal público.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <RelatedPages
+      items={[
+        { key: 'jogoResponsavel', anchor: 'jogo responsável', note: 'Sinais de alerta, apoio e proteção financeira.' },
+        { key: 'aplicativo', note: 'Como verificar publicador, pacote e permissões.' },
+        { key: 'robos', note: 'Por que sinais e preditores não comprovam previsões.' },
+      ]}
+    />
+    <SourceList
+      sources={[SOURCES.mp1394, SOURCES.mp1394Dou, SOURCES.spaJogoResponsavel, SOURCES.senacon, SOURCES.lei14790, SOURCES.consumidorGov]}
+    />
+  </Fragment>
+</PageLayout>

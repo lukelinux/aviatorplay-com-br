@@ -1,0 +1,10 @@
+# Cloudflare Pages — redirecionamentos
+# Política: 301 somente para conteúdo histórico equivalente e verificado.
+# Sem redirecionamento em massa para a home: URLs antigas sem equivalente
+# retornam 404 (o domínio hospedava um diretório de cassinos multilíngue).
+#
+# /aviator-predictor/ — snapshot Wayback de 13/08/2024: artigo sobre a
+# (in)eficácia de preditores, limites de previsão e riscos. Equivalente
+# temático verificado: /robos-e-sinais/.
+/aviator-predictor/  /robos-e-sinais/  301
+/aviator-predictor   /robos-e-sinais/  301

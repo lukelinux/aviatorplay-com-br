@@ -1,0 +1,16 @@
+---
+/**
+ * Seção de perguntas frequentes em HTML (H2 + H3 por pergunta). Sem schema
+ * FAQPage automático, conforme os briefs.
+ */
+interface Props {
+  title?: string;
+  id?: string;
+}
+const { title = 'Perguntas frequentes', id = 'perguntas-frequentes' } = Astro.props;
+---
+
+<section class="faq" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <slot />
+</section>

@@ -1,0 +1,24 @@
+---
+/**
+ * CTA exclusivamente informativo: leva a outro guia do site ou a uma fonte
+ * oficial. Nunca a apostas, cadastro, download ou ofertas.
+ */
+interface Props {
+  href: string;
+  label: string;
+  text?: string;
+  external?: boolean;
+}
+const { href, label, text, external = false } = Astro.props;
+---
+
+<div class="info-cta">
+  {text && <p>{text}</p>}
+  <a class="btn" href={href} {...(external ? { rel: 'noopener', target: '_blank' } : {})}>
+    {label}
+    {external ? (
+      <span class="visually-hidden"> (abre em nova aba)</span>
+    ) : null}
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M11.3 4.3 16 9l-4.7 4.7-1.4-1.4L12.2 10H4V8h8.2L9.9 5.7l1.4-1.4Z"/></svg>
+  </a>
+</div>

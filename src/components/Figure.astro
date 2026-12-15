@@ -1,0 +1,34 @@
+---
+/**
+ * Imagem responsiva com dimensões explícitas (evita CLS). As ilustrações do
+ * site são SVGs originais, independentes de resolução; para imagens raster,
+ * informe `srcset`/`sizes` com variantes AVIF/WebP geradas no build.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  /** Primeira dobra: carregamento prioritário. */
+  priority?: boolean;
+  srcset?: string;
+  sizes?: string;
+}
+const { src, alt, width, height, caption, priority = false, srcset, sizes } = Astro.props;
+---
+
+<figure class="figure">
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : undefined}
+    srcset={srcset}
+    sizes={sizes}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

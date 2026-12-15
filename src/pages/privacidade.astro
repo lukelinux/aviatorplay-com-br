@@ -1,0 +1,87 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import DirectAnswer from '../components/DirectAnswer.astro';
+import DataTable from '../components/DataTable.astro';
+import { PAGES } from '../data/pages';
+import { PUBLISHER, CONTACT, SITE } from '../data/site';
+import { SOURCES } from '../data/sources';
+import { formatDatePtBr } from '../utils/seo';
+
+const page = PAGES.privacidade;
+---
+
+<PageLayout page={page}>
+  <DirectAnswer slot="lead" label="Em resumo">
+    <p>
+      <strong>O AviatorPlay não usa cookies, ferramentas de análise de audiência, anúncios nem formulários.</strong> O
+      único tratamento de dados que ocorre ao visitar o site é técnico: o provedor de hospedagem processa dados como
+      endereço IP para entregar as páginas e proteger o serviço.
+    </p>
+  </DirectAnswer>
+
+  <div class="callout callout-warn">
+    <p class="callout-title">Versão sujeita a revisão jurídica</p>
+    <p>
+      Esta política descreve a configuração técnica real do site em
+      <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>. A identificação do
+      controlador e a revisão por assessoria jurídica estão pendentes.
+    </p>
+  </div>
+
+  <h2>Quem é responsável pelo tratamento dos dados?</h2>
+  <p>
+    {PUBLISHER.confirmed && PUBLISHER.legalName
+      ? `O controlador dos dados é ${PUBLISHER.legalName}.`
+      : 'A identificação do controlador (pessoa ou empresa responsável pelo site) está em confirmação e será publicada nesta seção.'}
+    {CONTACT.email ? ` Solicitações podem ser enviadas para ${CONTACT.email}.` : ' O canal para solicitações será o mesmo informado na página de contato, quando ativado.'}
+  </p>
+
+  <h2>Quais dados são coletados e por quê?</h2>
+  <h3>Dados técnicos e cookies</h3>
+  <p>
+    O site é composto de páginas estáticas e não grava cookies no seu navegador. Ao acessar qualquer site, o navegador
+    envia dados técnicos — como endereço IP, data e hora, página solicitada e tipo de navegador. Esses dados são
+    processados pelo provedor de hospedagem e entrega (Cloudflare) para exibir as páginas, prevenir abusos e manter a
+    segurança.
+  </p>
+  <h3>Formulários</h3>
+  <p>O site não possui formulários. Não coletamos nome, e-mail, telefone ou documentos por meio das páginas.</p>
+  <h3>Medição</h3>
+  <p>
+    Não utilizamos ferramentas de análise de audiência, pixels de publicidade ou scripts de terceiros. Se isso mudar,
+    esta política será atualizada antes da ativação.
+  </p>
+  <DataTable
+    caption="Tratamentos de dados nesta versão"
+    headers={['Categoria', 'Finalidade', 'Quem processa', 'Situação']}
+    rows={[
+      ['Dados técnicos de acesso (IP, navegador, data e hora)', 'Entrega das páginas e segurança', 'Provedor de hospedagem (Cloudflare)', 'Ativo'],
+      ['Cookies', '—', '—', 'Não utilizados'],
+      ['Análise de audiência', '—', '—', 'Não utilizada'],
+      ['Formulários', '—', '—', 'Não existem'],
+      ['Mensagens de contato', 'Responder à solicitação', 'AviatorPlay', 'Canal ainda não ativado'],
+    ]}
+    note="Prazos de retenção e base legal a confirmar com assessoria jurídica."
+  />
+
+  <h2>Com quem os dados podem ser compartilhados?</h2>
+  <p>
+    Os dados técnicos de acesso são processados pelo provedor de hospedagem e entrega, que pode operar servidores fora do
+    Brasil. Não vendemos nem compartilhamos dados com anunciantes ou empresas de apostas. Links externos levam a sites de
+    terceiros — como órgãos públicos — que têm suas próprias políticas de privacidade.
+  </p>
+
+  <h2>Quais são os direitos do titular?</h2>
+  <p>
+    A <a href={SOURCES.lgpd.url} rel="noopener" target="_blank">Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</a>
+    garante, entre outros, os direitos de confirmação da existência de tratamento, acesso, correção e eliminação de
+    dados. Como o site não coleta dados de identificação, a maior parte dos pedidos dependerá de informações do
+    provedor de hospedagem. Dúvidas sobre proteção de dados também podem ser levadas à
+    <a href={SOURCES.anpd.url} rel="noopener" target="_blank">Agência Nacional de Proteção de Dados (ANPD)</a>.
+  </p>
+  <p>
+    Vigência: versão de <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>.
+    Alterações serão indicadas nesta página com a nova data. As condições gerais de uso do site estão nos
+    <a href="/termos-de-uso/">termos de uso</a>.
+  </p>
+</PageLayout>
