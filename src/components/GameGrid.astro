@@ -1,0 +1,34 @@
+---
+/** Grade de cards dos jogos crash (logotipo ou ilustração + desenvolvedora). */
+import { CRASH_GAMES, crashGamePath, cardImage, AVIATOR_LOGO } from '../data/crash-games';
+
+interface Props {
+  /** Slug do jogo a omitir (a própria página). */
+  exclude?: string;
+  /** Inclui o card do Aviator (leva a /como-funciona/). */
+  includeAviator?: boolean;
+}
+const { exclude, includeAviator = true } = Astro.props;
+const games = CRASH_GAMES.filter((g) => g.slug !== exclude);
+---
+
+<div class="game-grid">
+  {includeAviator && (
+    <a class="game-card" href="/como-funciona/">
+      <img src={AVIATOR_LOGO.src} alt={AVIATOR_LOGO.alt} width="640" height="360" loading="lazy" decoding="async" />
+      <span class="game-card-body">
+        <span class="game-card-title">Aviator</span>
+        <span class="game-card-meta">Spribe · avião vermelho</span>
+      </span>
+    </a>
+  )}
+  {games.map((g) => (
+    <a class="game-card" href={crashGamePath(g.slug)}>
+      <img src={cardImage(g).src} alt={cardImage(g).alt} width="640" height="360" loading="lazy" decoding="async" />
+      <span class="game-card-body">
+        <span class="game-card-title">{g.name}</span>
+        <span class="game-card-meta">{g.provider && g.theme ? `${g.provider} · ${g.theme}` : 'Sem ficha oficial publicada'}</span>
+      </span>
+    </a>
+  ))}
+</div>

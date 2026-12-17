@@ -1,0 +1,165 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Faq from '../../components/Faq.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import InfoCta from '../../components/InfoCta.astro';
+import SourceList from '../../components/SourceList.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import { PAGES, type PageEntry } from '../../data/pages';
+import { SOURCES } from '../../data/sources';
+import { CRASH_GAMES, crashGamePath, AVIATOR_SOURCE, aviatorEntity, crashGameEntity, type CrashGame } from '../../data/crash-games';
+import { MP_1394_ENTITY, CRASH_GAME_CONCEPT } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return CRASH_GAMES.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: CrashGame };
+const page: PageEntry = {
+  path: crashGamePath(game.slug),
+  kind: 'guide',
+  seoTitle: game.seoTitle,
+  description: game.description,
+  h1: `${game.name}: como funciona o jogo crash`,
+  navLabel: game.name,
+  primaryQuery: game.name,
+  breadcrumb: game.name,
+  image: game.image,
+};
+const asideNav = {
+  title: 'Outros jogos crash',
+  items: [
+    { href: PAGES.jogosCrash.path, label: 'Todos os jogos crash' },
+    { href: '/', label: 'Aviator' },
+    ...CRASH_GAMES.map((g) => ({ href: crashGamePath(g.slug), label: g.name })),
+  ],
+};
+const notConfirmed = 'Não confirmado em fonte oficial';
+---
+
+<PageLayout
+  page={page}
+  parents={[{ name: 'Jogos crash', path: PAGES.jogosCrash.path }]}
+  asideNav={asideNav}
+  entities={{ about: [crashGameEntity(game)], mentions: [aviatorEntity(), CRASH_GAME_CONCEPT, MP_1394_ENTITY] }}
+>
+  <DirectAnswer slot="lead">
+    <p><strong>{game.summary}</strong> A rodada pode terminar a qualquer momento, e nenhum histórico mostra quando.</p>
+  </DirectAnswer>
+
+  <h2>O que é o {game.name}?</h2>
+  {game.logo && (
+    <figure class="game-logo">
+      <img src={game.logo.src} alt={game.logo.alt} width="640" height="360" loading="lazy" decoding="async" />
+      <figcaption>Logotipo do {game.name}, cedido pela {game.provider}.</figcaption>
+    </figure>
+  )}
+  {game.provider ? (
+    <p>
+      O {game.name} é um jogo crash desenvolvido pela {game.provider}, com tema de {game.theme}. Como no Aviator, um
+      multiplicador sobe durante a rodada e o jogador precisa sair antes da parada para receber o valor multiplicado.
+      {game.releaseYear && ` Segundo a desenvolvedora, o jogo foi lançado em ${game.releaseYear}.`}
+    </p>
+  ) : (
+    <p>
+      O {game.name} é um jogo crash: um multiplicador sobe durante a rodada e o jogador precisa sair antes da parada
+      para receber o valor multiplicado. Diferente do Aviator, ele não tem site oficial de desenvolvedora nem ficha
+      técnica pública que pudéssemos consultar. Por isso esta página não publica RTP, ganho máximo nem nome de
+      desenvolvedora: os números que circulam vêm de sites de terceiros e não batem entre si.
+    </p>
+  )}
+  {game.providerUrl && (
+    <p>
+      Regras, versões e números oficiais ficam no site da desenvolvedora:{' '}
+      <a href={game.providerUrl} rel="noopener" target="_blank">{game.provider}<span class="visually-hidden"> (abre em nova aba)</span></a>.
+    </p>
+  )}
+  <DataTable
+    caption={`Ficha do ${game.name}`}
+    headers={['Item', 'Informação']}
+    rows={[
+      ['Desenvolvedora', game.provider ?? notConfirmed],
+      ['Tema', game.theme ?? notConfirmed],
+      ['RTP informado', game.rtp ?? notConfirmed],
+      ['Ganho máximo informado', game.maxWin ?? notConfirmed],
+      ...(game.releaseYear ? [['Lançamento', game.releaseYear]] : []),
+    ]}
+    note={game.provider
+      ? 'Dados informados pela desenvolvedora nas fontes listadas no fim da página, consultadas em 16/12/2026.'
+      : 'Nenhuma fonte oficial encontrada até 16/12/2026. Se a desenvolvedora publicar uma ficha, atualizamos esta tabela.'}
+  />
+
+  <h2>Como funciona uma rodada do {game.name}?</h2>
+  {game.mechanics.map((p) => <p>{p}</p>)}
+
+  {game.features.length > 0 && (
+    <Fragment>
+      <h2>Quais recursos o {game.name} tem?</h2>
+      <ul>
+        {game.features.map((f) => <li>{f}</li>)}
+      </ul>
+    </Fragment>
+  )}
+  {game.unverified && (
+    <Fragment>
+      <h2>O que não dá para confirmar sobre o {game.name}?</h2>
+      <ul>
+        {game.unverified.map((f) => <li>{f}</li>)}
+      </ul>
+    </Fragment>
+  )}
+
+  <h2>Qual a diferença entre o {game.name} e o Aviator?</h2>
+  <ul>
+    {game.vsAviator.map((f) => <li>{f}</li>)}
+  </ul>
+  <p>
+    A base é a mesma: resultado aleatório e risco de perder o valor apostado em qualquer rodada. A rodada do Aviator
+    está explicada em <a href="/como-funciona/">como funciona Aviator</a>.
+  </p>
+
+  <h2>Dá para prever o {game.name}?</h2>
+  <p>
+    Não. O ponto de parada é definido por um processo aleatório, e uma rodada não depende da anterior. O RTP{game.rtp ? ` de ${game.rtp}` : ''}
+    é uma média teórica de longo prazo e não diz nada sobre uma sessão. Robôs, sinais e “hacks” vendidos para o
+    {game.name} têm os mesmos problemas descritos no guia sobre <a href="/robos-e-sinais/">robô aviator</a>, e os
+    conceitos estão nas <a href="/probabilidades/">probabilidades do Aviator</a>.
+  </p>
+  <InfoCta href={PAGES.jogosCrash.path} label="Compare todos os jogos crash" text="Veja desenvolvedora, RTP e ganho máximo informados de cada jogo lado a lado." />
+
+  <Disclosure variant="risk" />
+
+  <Faq>
+    <FaqItem question={`Quem criou o ${game.name}?`}>
+      <p>
+        {game.provider
+          ? `O ${game.name} é da ${game.provider}, segundo a própria desenvolvedora. Não tem relação com a Spribe, que desenvolve o Aviator.`
+          : `Não encontramos site oficial nem comunicado da desenvolvedora do ${game.name}, então não informamos um nome. O jogo não é da Spribe, que desenvolve o Aviator.`}
+      </p>
+    </FaqItem>
+    <FaqItem question={`Qual é o RTP do ${game.name}?`}>
+      <p>
+        {game.rtp
+          ? `A desenvolvedora informa RTP de ${game.rtp}. É uma média teórica sobre muitas rodadas e não garante retorno numa sessão.`
+          : 'Não encontramos o RTP em fonte oficial da desenvolvedora, por isso não publicamos um número.'}
+      </p>
+    </FaqItem>
+    <FaqItem question={`O ${game.name} é legal no Brasil?`}>
+      <p>
+        Desde a MP nº 1.394/2026, a oferta e a publicidade de apostas de quota fixa, inclusive em jogos on-line, são
+        proibidas no Brasil. Veja <a href="/seguranca/">Aviator é confiável?</a>.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <section class="related-games" aria-labelledby="outros-jogos">
+      <h2 id="outros-jogos">Outros jogos crash</h2>
+      <GameGrid exclude={game.slug} />
+    </section>
+    <SourceList sources={[...game.sources, AVIATOR_SOURCE, SOURCES.mp1394]} />
+  </Fragment>
+</PageLayout>

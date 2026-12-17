@@ -13,10 +13,10 @@ import { PAGES, GUIDE_ORDER } from '../data/pages';
     <p class="notfound-code">Erro 404</p>
     <h1>Página não encontrada</h1>
     <p>
-      O endereço acessado não existe ou não faz mais parte do AviatorPlay. Este domínio já hospedou outro site no
-      passado; os conteúdos antigos não foram mantidos.
+      Esse endereço não existe no AviatorPlay. O domínio já teve outro site no passado, e aquele conteúdo não foi
+      mantido.
     </p>
-    <p>Você pode voltar à <a href="/">página inicial</a> ou ir direto a um dos guias:</p>
+    <p>Volte para a <a href="/">página inicial</a> ou escolha um dos guias:</p>
     <ul>
       {GUIDE_ORDER.map((k) => <li><a href={PAGES[k].path}>{PAGES[k].h1}</a></li>)}
     </ul>

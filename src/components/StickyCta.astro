@@ -1,0 +1,37 @@
+---
+/**
+ * Barra fixa no rodapé da tela, em todas as páginas indexáveis.
+ * Sem JavaScript: o "×" usa um checkbox oculto (fecha até a próxima página).
+ * Destino: página oficial do desenvolvedor (Spribe), nunca casa de apostas.
+ */
+import { AVIATOR_LOGO, AVIATOR_SOURCE } from '../data/crash-games';
+---
+
+<input type="checkbox" id="sticky-cta-close" class="sticky-cta-toggle" aria-hidden="true" tabindex="-1" />
+<aside class="sticky-cta" aria-label="Destaque: Aviator">
+  <span class="sticky-cta-shine" aria-hidden="true"></span>
+  <svg class="sticky-cta-plane" aria-hidden="true" viewBox="4 -2 100 58" width="44" height="26">
+    <g transform="rotate(-18 53 27)" fill="#fff">
+      <path d="M14 26 Q 34 18 76 19 Q 88 19.5 92 25 Q 88 30.5 76 31 Q 34 32 14 26 Z" />
+      <path d="M16 25 L 11 9 L 20 10 L 30 22 Z" />
+      <path d="M46 28 L 35 45 L 46 46 L 64 29 Z" />
+      <ellipse cx="95.5" cy="25" rx="2.4" ry="14" />
+    </g>
+  </svg>
+  <div class="sticky-cta-inner">
+    <img class="sticky-cta-logo" src={AVIATOR_LOGO.src} alt="Logotipo do Aviator" width="640" height="360" decoding="async" />
+    <p class="sticky-cta-text">
+      <span class="sticky-cta-eyebrow">▲ Em alta agora</span>
+      <span class="sticky-cta-title sticky-cta-title-long"><strong>Aviator</strong>: o crash game do momento</span>
+      <span class="sticky-cta-title sticky-cta-title-short"><strong>Aviator</strong> no auge</span>
+      <span class="sticky-cta-sub">Teste de graça na demo oficial da Spribe, sem dinheiro de verdade</span>
+    </p>
+    <a class="sticky-cta-btn" href={AVIATOR_SOURCE.url} rel="noopener" target="_blank">
+      <span class="sticky-cta-btn-label"><span class="sticky-cta-btn-long">Testar a demo grátis</span><span class="sticky-cta-btn-short">Demo grátis</span></span><span class="visually-hidden"> do Aviator na página oficial da Spribe (abre em nova aba)</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg>
+    </a>
+    <label class="sticky-cta-close" for="sticky-cta-close" title="Fechar">
+      <span aria-hidden="true">×</span><span class="visually-hidden">Fechar destaque</span>
+    </label>
+  </div>
+</aside>

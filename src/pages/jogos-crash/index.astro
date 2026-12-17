@@ -1,0 +1,113 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Faq from '../../components/Faq.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import SourceList from '../../components/SourceList.astro';
+import { PAGES } from '../../data/pages';
+import { SOURCES } from '../../data/sources';
+import GameGrid from '../../components/GameGrid.astro';
+import { CRASH_GAMES, crashGamePath, AVIATOR_FACTS, AVIATOR_SOURCE, aviatorEntity, crashGameEntity } from '../../data/crash-games';
+import { MP_1394_ENTITY, CRASH_GAME_CONCEPT } from '../../utils/seo';
+
+const page = PAGES.jogosCrash;
+const notConfirmed = 'Não confirmado';
+const asideNav = {
+  title: 'Jogos crash',
+  items: [
+    { href: '/', label: 'Aviator' },
+    ...CRASH_GAMES.map((g) => ({ href: crashGamePath(g.slug), label: g.name })),
+  ],
+};
+---
+
+<PageLayout
+  page={page}
+  asideNav={asideNav}
+  entities={{ about: [CRASH_GAME_CONCEPT], mentions: [aviatorEntity(), ...CRASH_GAMES.map(crashGameEntity), MP_1394_ENTITY] }}
+>
+  <DirectAnswer slot="lead">
+    <p>
+      <strong>Jogos crash são jogos de slot em que um multiplicador sobe até parar num ponto aleatório.</strong> O
+      jogador precisa sair antes da parada para receber o valor multiplicado; se a rodada termina antes, perde o que
+      apostou. Aviator, JetX, Spaceman e outros seguem essa mesma lógica e mudam o tema, os recursos e os números
+      informados por cada desenvolvedora.
+    </p>
+  </DirectAnswer>
+
+  <p>
+    O Aviator popularizou o formato no Brasil, mas existem vários crash games com visuais diferentes: aviões, foguetes,
+    astronautas, carros. Abaixo estão os principais, com quem desenvolve cada um e os números que as próprias
+    desenvolvedoras divulgam. O Aviator é da <a href="https://spribe.co/games/aviator" rel="noopener" target="_blank">Spribe<span class="visually-hidden"> (abre em nova aba)</span></a>. Quando um dado não aparece em fonte oficial, ele fica marcado como não confirmado.
+  </p>
+
+  <h2>Quais são os principais jogos crash?</h2>
+  <p>
+    A lista traz os crash games mais conhecidos. Cada um tem uma página própria com a mecânica da rodada, os recursos e
+    as diferenças em relação ao Aviator.
+  </p>
+  <GameGrid />
+  <p class="muted">Logotipos cedidos pelas desenvolvedoras. Jogos sem ficha oficial aparecem com ilustração própria.</p>
+
+  <h2>Como os jogos crash se comparam?</h2>
+  <p>
+    RTP e multiplicador máximo são os números que as desenvolvedoras mais divulgam. Nenhum deles indica o resultado de
+    uma rodada: o RTP é uma média teórica de longo prazo, e o multiplicador máximo é um limite, não uma meta. Os
+    conceitos estão nas <a href="/probabilidades/">probabilidades do Aviator</a>.
+  </p>
+  <DataTable
+    caption="Comparativo dos jogos crash"
+    headers={['Jogo', 'Desenvolvedora', 'Tema', 'RTP informado', 'Ganho máximo informado']}
+    rows={[AVIATOR_FACTS, ...CRASH_GAMES].map((g) => [g.name, g.provider ?? notConfirmed, g.theme ?? notConfirmed, g.rtp ?? notConfirmed, g.maxWin ?? notConfirmed])}
+    note="Números informados pelas desenvolvedoras nas fontes listadas em cada página, consultadas em 15/12/2026. Podem variar conforme a versão do jogo."
+  />
+
+  <h2>O que é igual em todos os jogos crash?</h2>
+  <p>
+    O tema muda, a base não. Em todos eles o ponto de parada é definido por um processo aleatório, a rodada pode
+    terminar logo no começo e o histórico não revela a próxima rodada. Por isso nenhum crash game tem método de
+    previsão que funcione, e robôs ou sinais vendidos para qualquer um deles merecem a mesma desconfiança descrita no
+    guia sobre <a href="/robos-e-sinais/">robô aviator</a>.
+  </p>
+  <p>
+    Também vale para todos a situação legal: desde a MP nº 1.394/2026, oferecer ou anunciar apostas de quota fixa no
+    Brasil é proibido, inclusive em jogos on-line. Os detalhes estão em <a href="/seguranca/">Aviator é confiável?</a>.
+  </p>
+
+  <Disclosure variant="risk" />
+
+  <Faq>
+    <FaqItem question="Qual é o melhor jogo crash?">
+      <p>
+        Não existe um que pague mais na prática. Todos têm resultado aleatório e RTP abaixo de 100%, o que significa
+        perda média para quem joga. As diferenças estão no tema e nos recursos, não na chance de ganhar.
+      </p>
+    </FaqItem>
+    <FaqItem question="RTP maior garante mais ganhos?">
+      <p>
+        Não. O RTP descreve uma média sobre um número enorme de rodadas. Numa sessão, o resultado pode ser bem diferente,
+        inclusive a perda de tudo o que foi apostado.
+      </p>
+    </FaqItem>
+    <FaqItem question="Jogos crash são legais no Brasil?">
+      <p>
+        Desde a MP nº 1.394/2026, a oferta e a publicidade de apostas de quota fixa, inclusive em jogos on-line, são
+        proibidas no Brasil. Veja <a href="/seguranca/">Aviator é confiável?</a> para os prazos e as fontes.
+      </p>
+    </FaqItem>
+  </Faq>
+
+  <Fragment slot="after">
+    <RelatedPages
+      items={[
+        { key: 'comoFunciona', note: 'A rodada do Aviator explicada passo a passo.' },
+        { key: 'probabilidades', note: 'RTP, variância e por que não dá para prever.' },
+        { key: 'jogoResponsavel', note: 'Sinais de alerta e onde buscar apoio.' },
+      ]}
+    />
+    <SourceList sources={[SOURCES.mp1394, AVIATOR_SOURCE, ...CRASH_GAMES.flatMap((g) => g.sources).filter((s, i, arr) => arr.findIndex((x) => x.id === s.id) === i)]} />
+  </Fragment>
+</PageLayout>

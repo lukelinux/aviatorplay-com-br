@@ -5,6 +5,7 @@ import InfoCta from '../components/InfoCta.astro';
 import Faq from '../components/Faq.astro';
 import FaqItem from '../components/FaqItem.astro';
 import DataTable from '../components/DataTable.astro';
+import Figure from '../components/Figure.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import SourceList from '../components/SourceList.astro';
 import { PAGES } from '../data/pages';
@@ -13,120 +14,125 @@ import { SOURCES } from '../data/sources';
 const page = PAGES.aplicativo;
 ---
 
-<PageLayout page={page} reviewNeeded="segurança digital">
+<PageLayout page={page}>
   <DirectAnswer slot="lead">
     <p>
-      <strong>O nome Aviator em uma loja não comprova vínculo com a desenvolvedora.</strong> Qualquer pessoa pode publicar
-      um aplicativo com nome ou ícone parecidos. Antes de confiar, confira quem publica, o identificador do pacote, as
-      permissões pedidas e a origem do arquivo. Este guia não indica nem oferece download: ele ajuda a identificar riscos.
+      <strong>O nome Aviator em uma loja não comprova vínculo com a desenvolvedora.</strong> Qualquer pessoa consegue
+      publicar um app com nome ou ícone parecido. Antes de confiar, veja quem publica, qual é o identificador do pacote,
+      que permissões o app pede e de onde vem o arquivo. Não indicamos nem oferecemos download de nenhum aplicativo.
     </p>
   </DirectAnswer>
 
   <p>
-    Buscas como “aviator app”, “aviator apk” ou “baixar aviator” costumam levar a páginas de terceiros. Desde a Medida
-    Provisória nº 1.394/2026, além disso, os agentes operadores de apostas tiveram de tornar indisponíveis seus sites e
-    aplicativos de apostas de quota fixa, “inclusive nas lojas virtuais”, dez dias após a publicação da MP (art. 7º).
-    Um aplicativo que hoje ofereça apostas no Brasil não tem autorização para isso.
+    Pesquisas como “aviator app”, “aviator apk” ou “baixar aviator” quase sempre levam a páginas de terceiros. E desde a
+    Medida Provisória nº 1.394/2026 as operadoras tiveram dez dias para tirar do ar seus sites e aplicativos de apostas
+    de quota fixa, “inclusive nas lojas virtuais” (art. 7º). Um app que hoje aceite apostas no Brasil está sem
+    autorização.
   </p>
 
   <h2>Como identificar o desenvolvedor?</h2>
   <p>
-    <strong>Identifique o desenvolvedor pelo nome do publicador e pelo identificador do pacote, não pelo nome ou ícone do
-    app.</strong> Esses dois campos aparecem na página do aplicativo na loja e podem ser comparados com fontes
-    independentes.
+    Pelo nome do publicador e pelo identificador do pacote, e não pelo nome ou pelo ícone do app. Os dois dados ficam
+    na página do aplicativo na loja e podem ser comparados com outras fontes.
   </p>
 
   <h3>Nome e identidade do publicador</h3>
   <p>
-    O publicador (ou desenvolvedor) é a conta responsável pelo aplicativo na loja. Verifique se o nome corresponde a uma
-    empresa identificável, se há site próprio e endereço de contato, e se a mesma conta publica outros apps sem relação
-    entre si. Segundo o Ministério da Justiça e Segurança Pública, o jogo Aviator é desenvolvido pela Spribe OÜ; um app
-    publicado por outra conta não deve ser presumido como oficial.
+    O publicador é a conta responsável pelo app na loja. Confira se o nome leva a uma empresa real, com site e contato,
+    e se a mesma conta publica vários apps sem relação entre si. O MJSP aponta a Spribe OÜ como desenvolvedora do
+    Aviator. Um app publicado por outra conta não deve ser tratado como oficial.
   </p>
 
   <h3>Identificador do pacote e página da loja</h3>
   <p>
-    No Android, cada app tem um identificador de pacote único (algo como <code>com.empresa.app</code>), visível no
-    endereço da página da loja. Apps clonados costumam usar nomes parecidos com identificadores diferentes. Anote o
-    identificador e compare-o com a informação publicada pelo próprio desenvolvedor em seu site — se não houver essa
-    informação, trate o vínculo como <strong>não comprovado</strong>.
+    No Android, todo app tem um identificador único, no formato <code>com.empresa.app</code>, que aparece no endereço
+    da página da loja. Clones costumam ter nome parecido e identificador diferente. Anote o identificador e compare com
+    o que o próprio desenvolvedor informa no site dele. Se essa informação não existir, considere o vínculo
+    <strong>não comprovado</strong>.
   </p>
 
   <h2>Quais permissões exigem atenção?</h2>
   <p>
-    <strong>Exigem atenção as permissões que não têm relação com a função declarada do app.</strong> Um jogo ou
-    aplicativo informativo não precisa, em regra, ler suas mensagens ou sua agenda de contatos.
+    As que não têm nada a ver com o que o app diz fazer. Um jogo ou um app informativo não precisa ler suas mensagens
+    nem sua lista de contatos.
   </p>
+  <Figure
+    src="/images/aplicativo-aviator-permissoes-suspeitas.webp"
+    alt="Celular pedindo permissões de SMS, contatos, arquivos e sobreposição de tela"
+    width={720}
+    height={420}
+    caption="Quatro pedidos de permissão que merecem desconfiança quando o app não explica para que servem."
+  />
   <h3>Acesso a contatos, SMS e arquivos</h3>
   <ul>
-    <li><strong>SMS:</strong> pode permitir a leitura de códigos de verificação enviados pelo banco ou por outros serviços.</li>
-    <li><strong>Contatos:</strong> expõe dados de terceiros e pode ser usado para espalhar golpes.</li>
-    <li><strong>Arquivos e fotos:</strong> dá acesso a documentos pessoais e comprovantes.</li>
-    <li><strong>Acessibilidade ou sobreposição de tela:</strong> permite observar e interagir com outros apps — um recurso explorado por malware.</li>
+    <li>SMS: o app pode ler códigos de verificação enviados pelo banco e por outros serviços.</li>
+    <li>Contatos: expõe dados de outras pessoas e ajuda golpes a se espalharem.</li>
+    <li>Arquivos e fotos: abre acesso a documentos e comprovantes.</li>
+    <li>Acessibilidade ou sobreposição de tela: deixa o app ver e mexer em outros apps, recurso muito usado por malware.</li>
   </ul>
   <p>
-    O princípio é a minimização: o app deve pedir só o necessário para funcionar. Diante de um pedido inesperado, negue e
-    avalie se vale manter o aplicativo. O Android permite revisar e alterar permissões a qualquer momento, como explica a
-    <a href={SOURCES.androidPermissions.url} rel="noopener" target="_blank">Ajuda do Android</a>. Mantenha ativas as
-    proteções do sistema, como o
+    A regra é simples: o app deve pedir só o que precisa para funcionar. Se aparecer um pedido estranho, negue e pense
+    se vale manter o aplicativo. Dá para rever e mudar permissões quando quiser, como mostra a
+    <a href={SOURCES.androidPermissions.url} rel="noopener" target="_blank">Ajuda do Android</a>. Deixe também ligadas
+    as proteções do sistema, como o
     <a href={SOURCES.playProtect.url} rel="noopener" target="_blank">Google Play Protect</a>.
   </p>
 
   <h2>Quais são os riscos de APKs?</h2>
   <p>
-    <strong>APK é o formato de arquivo de instalação de apps Android; quando obtido fora de uma loja, ele não passa pela
-    mesma verificação de origem e pode conter código malicioso.</strong> Sites e grupos que oferecem “Aviator APK” ou
-    versões “modificadas” costumam explorar exatamente essa falta de verificação.
+    APK é o arquivo de instalação de apps Android. Baixado fora da loja, ele não passa pela mesma checagem de origem e
+    pode trazer código malicioso. Sites e grupos que oferecem “Aviator APK” ou versões “modificadas” se aproveitam
+    exatamente disso.
   </p>
-  <p>Sinais de impersonação e de coleta abusiva de dados:</p>
+  <p>Sinais de app falso ou de coleta abusiva de dados:</p>
   <ul>
-    <li>Nome, cores ou ícone imitando um produto conhecido, com publicador desconhecido.</li>
-    <li>Pedido para desativar proteções do aparelho ou permitir “fontes desconhecidas” como condição de uso.</li>
-    <li>Promessas de ganhos, “versões hackeadas” ou previsões de rodadas.</li>
-    <li>Cadastro que pede senha de banco, código recebido por SMS, foto de documento ou pagamento antecipado.</li>
-    <li>Ausência de política de privacidade ou de contato verificável.</li>
+    <li>Nome, cores ou ícone copiando um produto conhecido, com publicador desconhecido.</li>
+    <li>Pedido para desligar proteções do celular ou liberar “fontes desconhecidas” para usar o app.</li>
+    <li>Promessa de ganho, “versão hackeada” ou previsão de rodadas.</li>
+    <li>Cadastro que pede senha do banco, código de SMS, foto de documento ou pagamento antecipado.</li>
+    <li>Nenhuma política de privacidade nem contato que dê para confirmar.</li>
   </ul>
 
   <h2>Como verificar uma ficha de aplicativo?</h2>
   <p>
-    <strong>Verifique uma ficha preenchendo cada campo com a informação encontrada e a fonte; o que não puder ser
-    confirmado deve ficar marcado como “desconhecido”.</strong> A ficha abaixo é um modelo reproduzível: não depende de
-    instalar o aplicativo.
+    Preencha cada campo com o que encontrou e de onde veio a informação. O que não der para confirmar fica como
+    “desconhecido”. Não é preciso instalar o app para fazer a checagem.
   </p>
   <DataTable
-    caption="Ficha de verificação de aplicativo (modelo)"
+    caption="Ficha de verificação de aplicativo"
     headers={['Campo', 'Onde conferir', 'Sinal de alerta', 'Se não houver informação']}
     rows={[
       ['Publicador', 'Página do app na loja', 'Conta sem site, sem empresa identificável ou com apps sem relação', 'Marcar “desconhecido”'],
       ['Identificador do pacote', 'Endereço da página na loja', 'Diferente do informado pelo desenvolvedor', 'Marcar “não comprovado”'],
-      ['Domínio do desenvolvedor', 'Link “site” da ficha', 'Domínio recém-criado ou diferente da marca', 'Marcar “desconhecido”'],
-      ['Data de atualização', 'Ficha da loja', 'App abandonado ou com troca recente de publicador', 'Registrar a data da consulta'],
-      ['Permissões', 'Seção de permissões da ficha', 'SMS, contatos, acessibilidade sem justificativa', 'Não instalar até esclarecer'],
-      ['Evidência de vínculo', 'Site oficial do desenvolvedor ou fonte independente', 'Vínculo afirmado só pelo próprio app', 'Marcar “sem evidência”'],
+      ['Domínio do desenvolvedor', 'Link do site na ficha', 'Domínio recém-criado ou diferente da marca', 'Marcar “desconhecido”'],
+      ['Data de atualização', 'Ficha da loja', 'App abandonado ou com troca recente de publicador', 'Anotar a data da consulta'],
+      ['Permissões', 'Seção de permissões da ficha', 'SMS, contatos ou acessibilidade sem justificativa', 'Não instalar até esclarecer'],
+      ['Prova de vínculo', 'Site do desenvolvedor ou fonte independente', 'Vínculo afirmado só pelo próprio app', 'Marcar “sem evidência”'],
     ]}
-    note="Modelo editorial do AviatorPlay. Registre sempre a data da consulta: fichas de lojas mudam com frequência."
+    note="Anote sempre a data da consulta: as fichas das lojas mudam com frequência."
   />
-  <InfoCta href="/seguranca/" label="Confira os cuidados de segurança" text="Veja a situação regulatória do Aviator no Brasil e um checklist contra fraudes." />
+  <InfoCta href="/seguranca/" label="Confira os cuidados de segurança" text="Veja o que a lei brasileira diz hoje sobre o Aviator e um checklist contra fraudes." />
 
   <Faq>
     <FaqItem question="Todo aplicativo Aviator é oficial?">
       <p>
-        Não. O nome “Aviator” aparece em aplicativos de diferentes publicadores, e o nome sozinho não prova vínculo com
-        a desenvolvedora. Confira publicador, identificador do pacote e evidência independente de vínculo.
+        Não. O nome “Aviator” aparece em apps de vários publicadores, e só o nome não prova ligação com a
+        desenvolvedora. Confira o publicador, o identificador do pacote e se alguma fonte independente confirma o
+        vínculo.
       </p>
     </FaqItem>
     <FaqItem question="O nome ou ícone comprova legitimidade?">
       <p>
-        Não. Nome e ícone podem ser copiados. Legitimidade depende de identidade verificável do publicador e de uma fonte
-        independente que confirme a relação — e, para apostas, de autorização legal, hoje inexistente no Brasil após a
-        MP nº 1.394/2026. Veja <a href="/seguranca/">aviator é confiável</a> para a situação regulatória.
+        Não. Nome e ícone se copiam fácil. Legitimidade exige publicador identificável e uma fonte independente que
+        confirme a relação. Para apostas, exige também autorização legal, que hoje não existe no Brasil depois da MP nº
+        1.394/2026. A situação está em <a href="/seguranca/">aviator é confiável</a>.
       </p>
     </FaqItem>
     <FaqItem question="O que fazer diante de uma permissão inesperada?">
       <p>
-        Negue a permissão e reavalie o aplicativo. Se ele já foi instalado, revise as permissões nas configurações do
-        Android, mantenha o Google Play Protect ativo e, se houver suspeita de golpe envolvendo dados bancários, procure
-        seu banco pelos canais oficiais.
+        Negue e reavalie o app. Se ele já estiver instalado, revise as permissões nas configurações do Android e mantenha
+        o Google Play Protect ligado. Se houver suspeita de golpe com dados bancários, fale com o banco pelos canais
+        oficiais.
       </p>
     </FaqItem>
   </Faq>
@@ -134,8 +140,8 @@ const page = PAGES.aplicativo;
   <Fragment slot="after">
     <RelatedPages
       items={[
-        { key: 'seguranca', anchor: 'aviator é confiável', note: 'Situação legal, investigação da Senacon e sinais de fraude.' },
-        { key: 'robos', note: 'Por que robôs, sinais e preditores não comprovam previsões.' },
+        { key: 'seguranca', anchor: 'aviator é confiável', note: 'Situação legal, apuração da Senacon e sinais de fraude.' },
+        { key: 'robos', note: 'Por que robôs, sinais e preditores não provam nada.' },
         { key: 'jogoResponsavel', note: 'Sinais de alerta e onde buscar apoio.' },
       ]}
     />

@@ -11,20 +11,20 @@ const page = PAGES.privacidade;
 ---
 
 <PageLayout page={page}>
-  <DirectAnswer slot="lead" label="Em resumo">
+  <DirectAnswer slot="lead">
     <p>
-      <strong>O AviatorPlay não usa cookies, ferramentas de análise de audiência, anúncios nem formulários.</strong> O
-      único tratamento de dados que ocorre ao visitar o site é técnico: o provedor de hospedagem processa dados como
-      endereço IP para entregar as páginas e proteger o serviço.
+      <strong>O AviatorPlay não usa cookies, ferramentas de medição de audiência nem anúncios.</strong> Durante a visita,
+      o provedor de hospedagem recebe dados técnicos, como o endereço IP, para entregar as páginas. Nome, e-mail e
+      mensagem só são tratados se você usar o formulário de contato, e servem apenas para responder.
     </p>
   </DirectAnswer>
 
   <div class="callout callout-warn">
     <p class="callout-title">Versão sujeita a revisão jurídica</p>
     <p>
-      Esta política descreve a configuração técnica real do site em
-      <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>. A identificação do
-      controlador e a revisão por assessoria jurídica estão pendentes.
+      Esta política descreve como o site funciona em
+      <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>. Ainda faltam a
+      identificação do controlador e a revisão por um advogado.
     </p>
   </div>
 
@@ -32,56 +32,66 @@ const page = PAGES.privacidade;
   <p>
     {PUBLISHER.confirmed && PUBLISHER.legalName
       ? `O controlador dos dados é ${PUBLISHER.legalName}.`
-      : 'A identificação do controlador (pessoa ou empresa responsável pelo site) está em confirmação e será publicada nesta seção.'}
-    {CONTACT.email ? ` Solicitações podem ser enviadas para ${CONTACT.email}.` : ' O canal para solicitações será o mesmo informado na página de contato, quando ativado.'}
+      : 'O nome do controlador (pessoa ou empresa responsável pelo site) está em confirmação e vai ser publicado nesta seção.'}
+    {CONTACT.email ? ` Pedidos podem ser enviados para ${CONTACT.email}.` : ' Pedidos sobre seus dados podem ser feitos pelo formulário da página de contato, com o assunto "Privacidade e dados pessoais".'}
   </p>
 
   <h2>Quais dados são coletados e por quê?</h2>
   <h3>Dados técnicos e cookies</h3>
   <p>
-    O site é composto de páginas estáticas e não grava cookies no seu navegador. Ao acessar qualquer site, o navegador
-    envia dados técnicos — como endereço IP, data e hora, página solicitada e tipo de navegador. Esses dados são
-    processados pelo provedor de hospedagem e entrega (Cloudflare) para exibir as páginas, prevenir abusos e manter a
-    segurança.
+    O site é feito de páginas estáticas e não grava cookies no seu navegador. Ao abrir qualquer site, o navegador envia
+    dados técnicos, como endereço IP, data e hora, página pedida e tipo de navegador. O provedor de hospedagem e entrega
+    (Cloudflare) usa esses dados para mostrar as páginas, evitar abusos e manter a segurança.
   </p>
-  <h3>Formulários</h3>
-  <p>O site não possui formulários. Não coletamos nome, e-mail, telefone ou documentos por meio das páginas.</p>
+  <h3>Formulário de contato</h3>
+  <p>
+    O formulário da página de <a href="/contato/">contato</a> pede nome, e-mail, assunto, mensagem e, se você quiser,
+    o endereço de uma página do site. Esses dados servem só para ler e responder ao seu pedido, com base no seu
+    consentimento, dado ao marcar a caixa de concordância antes do envio.
+  </p>
+  <p>
+    A mensagem não fica gravada no site: ela é enviada por e-mail, por meio de um serviço de envio de e-mails
+    (Resend), e fica na caixa de entrada do AviatorPlay pelo tempo necessário para responder e acompanhar o pedido.
+    Você pode pedir a exclusão a qualquer momento pelo próprio formulário. Não pedimos telefone, documentos nem dados
+    bancários.
+  </p>
   <h3>Medição</h3>
   <p>
-    Não utilizamos ferramentas de análise de audiência, pixels de publicidade ou scripts de terceiros. Se isso mudar,
-    esta política será atualizada antes da ativação.
+    Não usamos ferramentas de medição de audiência, pixels de publicidade nem scripts de terceiros. Se isso mudar, esta
+    política será atualizada antes.
   </p>
   <DataTable
     caption="Tratamentos de dados nesta versão"
-    headers={['Categoria', 'Finalidade', 'Quem processa', 'Situação']}
+    headers={['Categoria', 'Para quê', 'Quem processa', 'Situação']}
     rows={[
-      ['Dados técnicos de acesso (IP, navegador, data e hora)', 'Entrega das páginas e segurança', 'Provedor de hospedagem (Cloudflare)', 'Ativo'],
-      ['Cookies', '—', '—', 'Não utilizados'],
-      ['Análise de audiência', '—', '—', 'Não utilizada'],
-      ['Formulários', '—', '—', 'Não existem'],
-      ['Mensagens de contato', 'Responder à solicitação', 'AviatorPlay', 'Canal ainda não ativado'],
+      ['Dados técnicos de acesso (IP, navegador, data e hora)', 'Entregar as páginas e manter a segurança', 'Provedor de hospedagem (Cloudflare)', 'Ativo'],
+      ['Cookies', '-', '-', 'Não usados'],
+      ['Medição de audiência', '-', '-', 'Não usada'],
+      ['Formulário de contato (nome, e-mail, assunto, mensagem, página)', 'Responder ao pedido', 'AviatorPlay e serviço de envio de e-mails (Resend)', 'Ativo, com consentimento'],
     ]}
-    note="Prazos de retenção e base legal a confirmar com assessoria jurídica."
+    note="Prazos de guarda a confirmar com assessoria jurídica."
   />
 
   <h2>Com quem os dados podem ser compartilhados?</h2>
   <p>
-    Os dados técnicos de acesso são processados pelo provedor de hospedagem e entrega, que pode operar servidores fora do
-    Brasil. Não vendemos nem compartilhamos dados com anunciantes ou empresas de apostas. Links externos levam a sites de
-    terceiros — como órgãos públicos — que têm suas próprias políticas de privacidade.
+    Os dados técnicos de acesso passam pelo provedor de hospedagem e entrega, e as mensagens de contato passam pelo
+    serviço de envio de e-mails. Os dois podem ter servidores fora do Brasil. Não
+    vendemos nem repassamos dados a anunciantes ou empresas de apostas. Os links externos levam a sites de terceiros,
+    como órgãos públicos, que têm suas próprias políticas de privacidade.
   </p>
 
   <h2>Quais são os direitos do titular?</h2>
   <p>
     A <a href={SOURCES.lgpd.url} rel="noopener" target="_blank">Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</a>
-    garante, entre outros, os direitos de confirmação da existência de tratamento, acesso, correção e eliminação de
-    dados. Como o site não coleta dados de identificação, a maior parte dos pedidos dependerá de informações do
-    provedor de hospedagem. Dúvidas sobre proteção de dados também podem ser levadas à
+    garante, entre outros, o direito de saber se há tratamento, acessar, corrigir e pedir a exclusão de dados. Para
+    mensagens enviadas pelo formulário, faça o pedido pela página de <a href="/contato/">contato</a>; para dados
+    técnicos de acesso, o pedido depende de informações do provedor de hospedagem.
+    Dúvidas sobre proteção de dados também podem ir para a
     <a href={SOURCES.anpd.url} rel="noopener" target="_blank">Agência Nacional de Proteção de Dados (ANPD)</a>.
   </p>
   <p>
     Vigência: versão de <time datetime={SITE.contentVersionDate}>{formatDatePtBr(SITE.contentVersionDate)}</time>.
-    Alterações serão indicadas nesta página com a nova data. As condições gerais de uso do site estão nos
+    Qualquer mudança aparece nesta página com a nova data. As regras gerais de uso do site estão nos
     <a href="/termos-de-uso/">termos de uso</a>.
   </p>
 </PageLayout>

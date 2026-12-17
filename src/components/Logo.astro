@@ -1,15 +1,25 @@
 ---
-/** Marca original do AviatorPlay: curva ascendente com aeronave estilizada. */
+/**
+ * Marca original do AviatorPlay: avião de hélice inclinado para cima.
+ * tone="white" para fundos vermelhos/escuros (cabeçalho); "red" para fundos claros ou escuros neutros.
+ */
 interface Props {
   size?: number;
+  tone?: 'white' | 'red';
 }
-const { size = 36 } = Astro.props;
+const { size = 40, tone = 'white' } = Astro.props;
+const fill = tone === 'white' ? '#ffffff' : '#e2183b';
+const cut = tone === 'white' ? '#c71c1c' : '#16191f';
 ---
 
-<svg class="logo-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-  <rect width="48" height="48" rx="12" fill="#16191f"></rect>
-  <path d="M9 37 C 20 36, 28 30, 34 17" fill="none" stroke="#d7263d" stroke-width="3.2" stroke-linecap="round"></path>
-  <path d="M9 37 H 39" stroke="#3a404b" stroke-width="1.6" stroke-linecap="round"></path>
-  <path d="M30.5 15.5 L 41 9.5 L 37.6 20.2 L 35 16.8 Z" fill="#f5f1ea"></path>
-  <path d="M35 16.8 L 33.2 21.4 L 31.6 17.6 Z" fill="#f5f1ea" opacity=".7"></path>
+<svg class="logo-mark" width={Math.round(size * 1.72)} height={size} viewBox="4 -2 100 58" aria-hidden="true" focusable="false">
+  <g transform="rotate(-18 53 27)">
+    <path fill={fill} d="M14 26 Q 34 18 76 19 Q 88 19.5 92 25 Q 88 30.5 76 31 Q 34 32 14 26 Z" />
+    <path fill={fill} d="M16 25 L 11 9 L 20 10 L 30 22 Z" />
+    <path fill={fill} d="M15 27 L 8 34 L 20 33 L 28 28 Z" />
+    <path fill={fill} d="M46 28 L 35 45 L 46 46 L 64 29 Z" />
+    <path fill={cut} d="M58 21.5 Q 64 15.5 72 21 Z" />
+    <ellipse fill={fill} cx="95.5" cy="25" rx="2.4" ry="14" />
+    <circle fill={cut} cx="93" cy="25" r="1.6" />
+  </g>
 </svg>

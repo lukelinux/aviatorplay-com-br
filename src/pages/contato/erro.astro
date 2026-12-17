@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Não foi possível enviar | AviatorPlay"
+  description="A mensagem de contato não pôde ser enviada."
+  path="/contato/erro/"
+  noindex
+>
+  <div class="container narrow notfound prose">
+    <p class="notfound-code">Contato</p>
+    <h1>Não foi possível enviar a mensagem</h1>
+    <p>Confira se:</p>
+    <ul>
+      <li>o nome tem pelo menos 2 letras e o e-mail está completo;</li>
+      <li>a mensagem tem entre 10 e 5.000 caracteres;</li>
+      <li>o endereço da página, se informado, começa com https://;</li>
+      <li>você marcou a concordância com a política de privacidade.</li>
+    </ul>
+    <p>
+      Se estava tudo certo, o envio pode estar temporariamente indisponível. Tente de novo mais tarde.
+    </p>
+    <p><a class="btn" href="/contato/">Voltar ao formulário</a></p>
+  </div>
+</BaseLayout>

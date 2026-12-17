@@ -1,5 +1,5 @@
 ---
-/** Tabela responsiva com legenda e nota. Rola horizontalmente em telas estreitas. */
+/** Tabela responsiva com legenda e nota. Em telas estreitas, cada linha vira um cartão (rótulo da coluna + valor). */
 interface Props {
   caption: string;
   headers: string[];
@@ -11,7 +11,7 @@ interface Props {
 const { caption, headers, rows, note, rowHeaders = true } = Astro.props;
 ---
 
-<div class="table-wrap" role="region" aria-label={caption} tabindex="0">
+<div class={`table-wrap${headers.length >= 3 ? ' table-stack' : ''}`} role="region" aria-label={caption} tabindex="0">
   <table>
     <caption>{caption}</caption>
     <thead>
@@ -20,7 +20,7 @@ const { caption, headers, rows, note, rowHeaders = true } = Astro.props;
     <tbody>
       {rows.map((r) => (
         <tr>
-          {r.map((cell, i) => (i === 0 && rowHeaders ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+          {r.map((cell, i) => (i === 0 && rowHeaders ? <th scope="row" data-label={headers[i]}>{cell}</th> : <td data-label={headers[i]}>{cell}</td>))}
         </tr>
       ))}
     </tbody>

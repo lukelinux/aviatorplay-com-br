@@ -2,61 +2,91 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import DirectAnswer from '../components/DirectAnswer.astro';
 import { PAGES } from '../data/pages';
-import { CONTACT } from '../data/site';
 
 const page = PAGES.contato;
 ---
 
 <PageLayout page={page}>
-  <DirectAnswer slot="lead" label="Em resumo">
+  <DirectAnswer slot="lead">
     <p>
-      <strong>Esta página reúne o contato editorial do AviatorPlay, para dúvidas sobre os conteúdos, pedidos de correção
-      e solicitações de privacidade.</strong> Não prestamos suporte a contas, pagamentos ou plataformas de apostas.
+      <strong>Fale com o AviatorPlay sobre os conteúdos, pedidos de correção e privacidade.</strong> Não damos suporte a
+      contas, pagamentos nem plataformas de apostas.
     </p>
   </DirectAnswer>
 
   <h2>Como entrar em contato com a equipe editorial?</h2>
-  {CONTACT.email ? (
-    <p>
-      Escreva para <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> informando o assunto: dúvida editorial,
-      correção ou privacidade.
-    </p>
-  ) : (
-    <div class="callout callout-pending">
-      <p class="callout-title">Canal editorial em configuração</p>
-      <p>
-        O endereço de contato será publicado nesta página assim que estiver ativo e testado. Preferimos não divulgar um
-        canal que ainda não é monitorado.
-      </p>
+  <p>
+    Preencha o formulário abaixo. As mensagens chegam à equipe do AviatorPlay e são respondidas pelo e-mail que você
+    informar.
+  </p>
+  <form class="contact-form" method="post" action="/api/contato" accept-charset="UTF-8">
+    <div class="field">
+      <label for="cf-nome">Nome</label>
+      <input id="cf-nome" name="nome" type="text" required minlength="2" maxlength="100" autocomplete="name" />
     </div>
-  )}
+    <div class="field">
+      <label for="cf-email">E-mail</label>
+      <input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" />
+      <p class="field-hint">Usado só para responder a você.</p>
+    </div>
+    <div class="field">
+      <label for="cf-assunto">Assunto</label>
+      <select id="cf-assunto" name="assunto" required>
+        <option value="duvida">Dúvida sobre conteúdo</option>
+        <option value="correcao">Pedido de correção</option>
+        <option value="privacidade">Privacidade e dados pessoais</option>
+        <option value="outro">Outro assunto</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cf-pagina">Endereço da página <span class="optional">(opcional)</span></label>
+      <input id="cf-pagina" name="pagina" type="url" maxlength="300" placeholder="https://aviatorplay.com.br/..." />
+    </div>
+    <div class="field">
+      <label for="cf-mensagem">Mensagem</label>
+      <textarea id="cf-mensagem" name="mensagem" required minlength="10" maxlength="5000" rows="7"></textarea>
+      <p class="field-hint">Não envie senhas, códigos, documentos nem dados bancários.</p>
+    </div>
+    <div class="field field-hp" aria-hidden="true">
+      <label for="cf-website">Deixe este campo em branco</label>
+      <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="field field-check">
+      <input id="cf-aceite" name="aceite" type="checkbox" value="sim" required />
+      <label for="cf-aceite">
+        Concordo com o uso dos meus dados para responder a esta mensagem, conforme a
+        <a href="/privacidade/">política de privacidade</a>.
+      </label>
+    </div>
+    <button class="btn" type="submit">Enviar mensagem</button>
+  </form>
 
   <h2>Como solicitar correção de uma informação?</h2>
-  <p>Para agilizar a análise, inclua:</p>
+  <p>Para a gente analisar mais rápido, mande:</p>
   <ul class="checklist">
     <li>o endereço (URL) da página;</li>
-    <li>o trecho que precisa de correção;</li>
-    <li>o motivo e, se possível, a fonte que embasa a correção.</li>
+    <li>o trecho que precisa ser corrigido;</li>
+    <li>o motivo e, se tiver, a fonte com a informação correta.</li>
   </ul>
   <p>
-    <strong>Não envie senhas, códigos de verificação, documentos pessoais ou dados bancários.</strong> Nunca pedimos
-    esse tipo de informação. O processo de análise está descrito na <a href="/politica-editorial/">política editorial</a>.
+    <strong>Não envie senhas, códigos de verificação, documentos pessoais nem dados bancários.</strong> Nunca pedimos
+    nada disso. O passo a passo da análise está na <a href="/politica-editorial/">política editorial</a>.
   </p>
 
   <h2>Quais solicitações não atendemos?</h2>
   <ul>
-    <li>Suporte, saques, depósitos ou recuperação de contas em plataformas de apostas.</li>
-    <li>Pedidos de “sinais”, robôs, previsões ou indicações de onde apostar.</li>
-    <li>Propostas de publicidade, links patrocinados ou parcerias com empresas de apostas.</li>
+    <li>Suporte, saque, depósito ou recuperação de conta em plataformas de apostas.</li>
+    <li>Pedidos de “sinais”, robôs, previsões ou indicação de onde apostar.</li>
+    <li>Propostas de publicidade, links patrocinados ou parceria com empresas de apostas.</li>
   </ul>
   <p>
-    Se você foi vítima de golpe, procure seu banco pelos canais oficiais e registre boletim de ocorrência. Veja também
+    Se você caiu em um golpe, fale com o banco pelos canais oficiais e registre boletim de ocorrência. Veja também
     <a href="/seguranca/">Aviator é confiável?</a>.
   </p>
 
   <h2>Como tratamos os dados do contato?</h2>
   <p>
-    Os dados enviados em um contato serão usados apenas para responder à solicitação. As regras de tratamento estão na
-    <a href="/privacidade/">política de privacidade</a>.
+    Nome, e-mail e mensagem servem só para responder ao seu pedido. Eles chegam por e-mail, não ficam gravados no site
+    e não são repassados a ninguém. As regras completas estão na <a href="/privacidade/">política de privacidade</a>.
   </p>
 </PageLayout>

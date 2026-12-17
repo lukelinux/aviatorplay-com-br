@@ -1,0 +1,29 @@
+---
+/**
+ * Faixa de destaque sobre o Aviator, presente em todas as páginas indexáveis.
+ * Destino: página oficial do desenvolvedor (Spribe). Não leva a casas de apostas,
+ * por causa da proibição de publicidade de apostas (MP nº 1.394/2026).
+ */
+import { AVIATOR_LOGO, AVIATOR_SOURCE } from '../data/crash-games';
+---
+
+<section class="aviator-cta" aria-labelledby="aviator-cta-title">
+  <div class="container aviator-cta-inner">
+    <img class="aviator-cta-logo" src={AVIATOR_LOGO.src} alt={AVIATOR_LOGO.alt} width="640" height="360" loading="lazy" decoding="async" />
+    <div class="aviator-cta-text">
+      <p class="aviator-cta-eyebrow">O crash game do momento</p>
+      <h2 id="aviator-cta-title">Conheça o Aviator direto na fonte</h2>
+      <p>
+        Veja na página oficial da Spribe, a desenvolvedora do jogo, as regras, o RTP de 97% e as características do
+        Aviator, sem intermediários.
+      </p>
+      <div class="aviator-cta-actions">
+        <a class="btn btn-cta" href={AVIATOR_SOURCE.url} rel="noopener" target="_blank">
+          Conheça o Aviator na Spribe<span class="visually-hidden"> (abre em nova aba)</span><span aria-hidden="true"> ↗</span>
+        </a>
+        <a class="aviator-cta-secondary" href="/como-funciona/">Antes, entenda como funciona</a>
+      </div>
+      <p class="aviator-cta-note">Site do desenvolvedor do jogo. Jogos com apostas são proibidos para menores de 18 anos e envolvem risco de perda.</p>
+    </div>
+  </div>
+</section>

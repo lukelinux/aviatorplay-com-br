@@ -6,7 +6,7 @@ const SITE_URL = 'https://aviatorplay.com.br';
 const CONTENT_VERSION_DATE = new Date('2026-12-15T00:00:00Z');
 
 /** Páginas que nunca entram no sitemap (não indexáveis ou condicionais). */
-const EXCLUDED = [/\/404\/?$/, /\/autores\/magnho-jose\/?$/];
+const EXCLUDED = [/\/404\/?$/, /\/contato\/(enviado|erro)\/?$/];
 
 const isPreview =
   process.env.SITE_ENV === 'preview' ||

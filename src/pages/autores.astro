@@ -10,65 +10,73 @@ const page = PAGES.autores;
 ---
 
 <PageLayout page={page}>
-  <DirectAnswer slot="lead" label="Em resumo">
+  <DirectAnswer slot="lead">
     {AUTHORS.length > 0 ? (
-      <p><strong>Os conteúdos do AviatorPlay são escritos e revisados pelas pessoas listadas abaixo,</strong> com função e área de atuação indicadas.</p>
+      <p>
+        <strong>Os guias do AviatorPlay são escritos e revisados por {AUTHORS.map((a) => a.name).join(', ')}.</strong> Abaixo estão a
+        trajetória, os cargos e os vínculos de cada autor com o setor.
+      </p>
     ) : (
       <p>
-        <strong>Nesta versão do site, nenhuma autoria individual foi confirmada — por isso não publicamos nomes.</strong>
-        Os autores e revisores serão apresentados aqui somente depois de consentimento, verificação de experiência e
-        participação efetiva nos conteúdos.
+        <strong>Por enquanto, os guias são assinados pelo AviatorPlay.</strong> Os nomes de autores e revisores só
+        entram aqui depois que cada pessoa autorizar, tiver a experiência conferida e participar de fato dos conteúdos.
       </p>
     )}
   </DirectAnswer>
 
   <h2>Quem escreve e revisa os conteúdos?</h2>
   {AUTHORS.length > 0 ? (
-    <ul>
+    <div class="author-list">
       {AUTHORS.map((a) => (
-        <li><a href={a.profileUrl}>{a.name}</a> — {a.role}</li>
+        <article class="author-card" id={a.slug}>
+          {a.photo && <img class="author-avatar" src={a.photo.src} alt={`Foto de ${a.name}`} width="96" height="96" loading="lazy" decoding="async" />}
+          <h3 class="author-name"><a href={a.profileUrl}>{a.name}</a></h3>
+          <p class="author-title">{a.jobTitle}</p>
+          <p>{a.bio[0]}</p>
+          <a class="card-link" href={a.profileUrl}>Conheça a trajetória de {a.name}<span aria-hidden="true"> →</span></a>
+        </article>
       ))}
-    </ul>
+    </div>
   ) : (
     <div class="callout callout-pending">
-      <p class="callout-title">Autoria em confirmação</p>
+      <p class="callout-title">Equipe em formação</p>
       <p>
-        Os guias atuais são publicados como conteúdo do AviatorPlay, sem atribuição a pessoas. Não usamos nomes de
-        especialistas, fotos de banco de imagens ou biografias genéricas para simular autoridade.
+        Os guias atuais saem com a assinatura do AviatorPlay. Não usamos nomes inventados, fotos de banco de imagens nem
+        biografias genéricas para parecer mais confiáveis.
       </p>
     </div>
   )}
 
   <h2>Como verificamos a experiência dos autores?</h2>
-  <p>Antes de publicar o nome de alguém como autor ou revisor, exigimos:</p>
+  <p>Antes de publicar o nome de alguém como autor ou revisor, pedimos:</p>
   <ul class="checklist">
-    <li>Consentimento por escrito para a publicação do nome, da função e da biografia.</li>
-    <li>Currículo verificável, com publicações ou atuação profissional relevantes ao tema.</li>
-    <li>Participação real: o perfil só lista conteúdos que a pessoa escreveu ou revisou de fato.</li>
-    <li>Declaração de conflitos de interesse e vínculos com empresas do setor.</li>
+    <li>Autorização por escrito para publicar nome, função e biografia.</li>
+    <li>Currículo que dê para conferir, com trabalhos ou atuação ligados ao tema.</li>
+    <li>Participação real: o perfil só lista conteúdos que a pessoa escreveu ou revisou.</li>
+    <li>Declaração de vínculos com empresas do setor.</li>
   </ul>
 
   <h2>Quem é responsável por cada especialidade?</h2>
   <p>
-    Os guias exigem competências diferentes. A tabela mostra as funções previstas e a situação de cada uma nesta versão.
-    O fluxo de revisão está detalhado na <a href="/politica-editorial/">política editorial</a>.
+    Cada guia pede um tipo de conhecimento. O quadro mostra as funções previstas e a situação de cada uma. O fluxo de
+    revisão está na <a href="/politica-editorial/">política editorial</a>.
   </p>
   <DataTable
-    caption="Funções editoriais e situação"
+    caption="Funções e situação"
     headers={['Função', 'Guias relacionados', 'Situação']}
     rows={[
-      ['Jornalista ou especialista do setor', 'O que é o Aviator; Segurança', 'A definir'],
-      ['Revisor quantitativo', 'Probabilidades; Como funciona; Robôs e sinais', 'A definir'],
-      ['Revisor jurídico', 'Segurança; Privacidade; Termos de uso', 'A definir'],
+      ['Jornalista ou especialista do setor', 'O que é o Aviator; Segurança; Jogos crash', AUTHORS[0]?.name ?? 'A definir'],
+      ['Revisão quantitativa', 'Probabilidades; Como funciona; Robôs e sinais', 'A definir'],
+      ['Revisão jurídica', 'Segurança; Privacidade; Termos de uso', 'A definir'],
       ['Profissional de saúde ou prevenção', 'Jogo responsável', 'A definir'],
-      ['Responsável editorial', 'Todos', 'A definir'],
+      ['Revisão editorial e responsável pelo conteúdo', 'Todos', AUTHORS[0]?.name ?? 'A definir'],
     ]}
   />
 
   <h2>Como solicitar uma correção?</h2>
   <p>
-    Se encontrar um erro em qualquer conteúdo, siga as orientações da página de <a href="/contato/">contato</a>,
-    informando o endereço da página, o trecho e a fonte que embasa a correção.
+    Achou um erro? Siga as orientações da página de <a href="/contato/">contato</a> e informe o endereço da página, o
+    trecho e a fonte que mostra a informação correta.
   </p>
   <InfoCta href="/politica-editorial/" label="Conheça os critérios editoriais" />
 </PageLayout>

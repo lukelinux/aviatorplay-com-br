@@ -22,7 +22,7 @@ const production = isProductionBuild();
 const robots = noindex || !production ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 // Imagens sociais precisam ser raster: a imagem padrão em PNG é usada para OG/X.
 const ogImage = absoluteUrl(image && image.endsWith('.png') ? image : SITE.defaultOgImage);
-const ogAlt = image && image.endsWith('.png') && imageAlt ? imageAlt : 'AviatorPlay — guia editorial independente sobre o Aviator';
+const ogAlt = image && image.endsWith('.png') && imageAlt ? imageAlt : 'AviatorPlay: jogos crash como o Aviator explicados';
 ---
 
 <title>{title}</title>

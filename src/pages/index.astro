@@ -11,98 +11,318 @@ import SourceList from '../components/SourceList.astro';
 import { PAGES, GUIDE_ORDER, HUB_CARDS } from '../data/pages';
 import { SOURCES } from '../data/sources';
 import { SITE } from '../data/site';
-import { graph, websiteSchema, webPageSchema, organizationSchema } from '../utils/seo';
+import GameGrid from '../components/GameGrid.astro';
+import { CRASH_GAMES, AVIATOR_LOGO, AVIATOR_SOURCE, aviatorEntity, crashGameEntity } from '../data/crash-games';
+import { graph, websiteSchema, webPageSchema, organizationSchema, MP_1394_ENTITY, CRASH_GAME_CONCEPT } from '../utils/seo';
 
 const page = PAGES.home;
-const schema = graph(websiteSchema(), organizationSchema(), webPageSchema(page, { hasBreadcrumb: false }));
+const schema = graph(websiteSchema(), organizationSchema(), webPageSchema(page, {
+  hasBreadcrumb: false,
+  entities: { about: [aviatorEntity()], mentions: [CRASH_GAME_CONCEPT, ...CRASH_GAMES.map(crashGameEntity), MP_1394_ENTITY] },
+}));
 ---
 
 <BaseLayout title={page.seoTitle} description={page.description} path={page.path} schema={schema} modified={SITE.contentVersionDate}>
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Guia editorial independente</span>
+        <span class="eyebrow">Jogos crash</span>
         <h1>{page.h1}</h1>
         <p class="hero-lead">
-          <strong>O Aviator é um jogo de azar conhecido como jogo do aviãozinho.</strong> Trata-se de um <em>crash game</em>:
-          um multiplicador sobe enquanto um avião decola e a rodada pode terminar a qualquer momento, de forma aleatória.
-          O AviatorPlay não é o site oficial do jogo — aqui você entende o produto, seus riscos e a situação no Brasil.
+          <strong>O Aviator é um jogo de slot conhecido como jogo do aviãozinho, em que o valor apostado pode ser
+          multiplicado de acordo com a altura que o avião alcança.</strong> Ele pertence ao gênero <em>crash game</em>:
+          o multiplicador sobe junto com o avião e, num ponto que ninguém sabe antes, a rodada acaba. Aqui você vê como
+          o jogo funciona, quais são os riscos e o que mudou no Brasil.
         </p>
         <div class="hero-actions">
           <a class="btn" href="/como-funciona/">Entenda como funciona o Aviator</a>
         </div>
       </div>
       <div class="hero-art">
-        <img src={page.image.src} alt={page.image.alt} width={page.image.width} height={page.image.height} fetchpriority="high" decoding="async" />
+        <img
+          src="/images/aviator-jogo-do-aviaozinho-no-celular.webp"
+          alt="Jogo do aviãozinho Aviator aberto no celular, com o avião vermelho e a curva do multiplicador"
+          width="640"
+          height="564"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
     </div>
   </section>
 
-  <div class="container narrow prose">
-    <EditorialInfo />
-    <Disclosure />
+  <section class="section home-intro" aria-label="Apresentação">
+    <div class="container intro-grid">
+      <div class="prose">
+        <p class="intro-lead">
+          Quem procura “jogo aviator”, “aviator ao vivo” ou “aplicativo aviator” costuma cair em páginas que prometem
+          dinheiro fácil. Aqui o caminho é outro: explicar o jogo do jeito que ele é, com as regras, a matemática e as
+          fontes oficiais.
+        </p>
+        <p>
+          Uma mudança importante vem primeiro: desde a Medida Provisória nº 1.394, de 25 de setembro de 2026, oferecer
+          ou anunciar apostas de quota fixa no Brasil é proibido, inclusive em jogos on-line, segundo o aviso do
+          Ministério da Fazenda. Os detalhes estão no guia <a href="/seguranca/">Aviator é confiável?</a>.
+        </p>
+        <Disclosure />
+        <EditorialInfo />
+      </div>
+      <div class="intro-side">
+        <aside class="fact-card" aria-labelledby="ficha-aviator">
+          <img src={AVIATOR_LOGO.src} alt={AVIATOR_LOGO.alt} width="640" height="360" loading="lazy" decoding="async" />
+          <div class="fact-card-body">
+            <p class="fact-card-title" id="ficha-aviator">Ficha rápida do Aviator</p>
+            <dl>
+              <div><dt>Desenvolvedora</dt><dd>Spribe</dd></div>
+              <div><dt>Tipo</dt><dd>Crash game multijogador</dd></div>
+              <div><dt>RTP informado</dt><dd>97%</dd></div>
+              <div><dt>Ganho máximo</dt><dd>Sem limite fixo</dd></div>
+              <div><dt>Telas</dt><dd>Computador, tablet e celular</dd></div>
+            </dl>
+            <p class="fact-card-note">Dados da página oficial da Spribe. O que o RTP significa está em <a href="/probabilidades/">probabilidades do Aviator</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-    <p>
-      No Brasil, o nome Aviator aparece em buscas por “jogo aviator”, “aviator ao vivo” ou “aplicativo aviator”, muitas
-      vezes misturado a páginas de terceiros que prometem ganhos fáceis. Esta página resume o que é o jogo, quem o
-      desenvolve, quais são os riscos e onde encontrar explicações mais detalhadas. Desde a Medida Provisória nº 1.394,
-      de 25 de setembro de 2026, a oferta e a publicidade de apostas de quota fixa — inclusive em jogos on-line — estão
-      proibidas no país, conforme aviso do Ministério da Fazenda.
-    </p>
+  <section class="section section-alt" aria-labelledby="crash-game">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="crash-game">O que é um crash game?</h2>
+        <p>
+          Crash game é um tipo de jogo de slot em que um multiplicador cresce até “quebrar” (<em>crash</em>) num ponto
+          imprevisível. No Aviator, o crescimento aparece como um avião decolando, e daí vem o apelido de jogo do
+          aviãozinho. Para receber alguma coisa, o jogador precisa sair antes do fim da rodada. Se a rodada acaba
+          antes, perde o que apostou.
+        </p>
+        <p>
+          Além do Aviator, há outros crash games conhecidos, como JetX, Spaceman, Aviatrix, Lucky Jet, Speed &amp; Cash,
+          Rocket Queen e Mriya. Muda o tema (avião, foguete, astronauta), mas a lógica se repete. Comparamos todos no
+          guia de <a href="/jogos-crash/">jogos crash</a>. A lei brasileira chama
+          esse tipo de produto de <em>jogo on-line</em>: um jogo cujo resultado depende de um evento futuro aleatório,
+          definido por um gerador randômico (MP nº 1.394/2026).
+        </p>
+      </div>
+      <figure class="split-media">
+        <img
+          src="/images/jogos-crash-aviao-foguete-linha.webp"
+          alt="Três crash games com temas diferentes, avião, foguete e linha, todos com a mesma curva de multiplicador"
+          width="960"
+          height="380"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>O visual muda de um crash game para outro, mas a curva pode parar a qualquer momento.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <h2>O que é um crash game?</h2>
-    <p>
-      <strong>Crash game é um gênero de jogo de azar em que um multiplicador cresce até “quebrar” (<em>crash</em>) em um
-      ponto imprevisível.</strong> No Aviator, esse crescimento é representado por um avião que decola; por isso o jogo
-      ficou conhecido como “jogo do aviãozinho”. Quem aposta precisa encerrar a participação antes do fim da rodada para
-      receber algum valor — se a rodada termina antes, a aposta é perdida.
-    </p>
-    <p>
-      A legislação brasileira descreve esse tipo de produto como <em>jogo on-line</em>: um jogo em que o resultado é
-      determinado por um evento futuro aleatório, definido por um gerador randômico, conforme a definição da MP nº
-      1.394/2026. Os detalhes da rodada, do multiplicador e do encerramento estão no guia de
-      <a href="/como-funciona/">como funciona o Aviator</a>.
-    </p>
+  <section class="section" aria-labelledby="outros-crash">
+    <div class="container">
+      <div class="prose">
+        <h2 id="outros-crash">Quais outros jogos crash existem além do Aviator?</h2>
+        <p>
+          Cada crash game tem uma desenvolvedora, um tema e recursos próprios. Veja como funciona cada um e o que muda em
+          relação ao Aviator, ou compare todos lado a lado na página de <a href="/jogos-crash/">jogos crash</a>.
+        </p>
+      </div>
+      <GameGrid />
+      <InfoCta href="/jogos-crash/" label="Compare os jogos crash" text="Desenvolvedora, RTP e ganho máximo informados de cada jogo numa tabela só." />
+    </div>
+  </section>
 
-    <h2>Quem desenvolveu o Aviator?</h2>
-    <p>
-      <strong>Segundo o Ministério da Justiça e Segurança Pública, o Aviator é desenvolvido pela empresa estoniana Spribe
-      OÜ.</strong> Desenvolvedora, operadoras de apostas, lojas de aplicativos e sites informativos são entidades
-      diferentes, e o nome do jogo em uma página não prova vínculo entre elas. O quadro abaixo separa cada papel e a
-      evidência que usamos.
-    </p>
-    <DataTable
-      caption="Quadro de identificação: quem é quem no ecossistema do Aviator"
-      headers={['Entidade', 'Papel', 'O que a evidência mostra']}
-      rows={[
-        ['Aviator', 'Produto (jogo on-line do gênero crash game)', 'Nome do jogo citado pelo MJSP/Senacon em notícia de 14/07/2026.'],
-        ['Spribe OÜ', 'Desenvolvedora do jogo', 'Identificada pelo MJSP como “empresa estoniana […] desenvolvedora do jogo eletrônico Aviator”.'],
-        ['Operadoras de apostas', 'Empresas que disponibilizavam o jogo ao público', 'A MP nº 1.394/2026 extinguiu as autorizações de apostas de quota fixa no Brasil; nenhuma operadora é indicada aqui.'],
-        ['Lojas e apps de terceiros', 'Distribuição de aplicativos', 'Usar o nome “Aviator” não comprova vínculo com a desenvolvedora.'],
-        ['AviatorPlay', 'Site editorial independente', 'Sem vínculo com desenvolvedora, operadoras ou lojas; não oferece apostas.'],
-      ]}
-      note="Fontes: MJSP/Senacon (14/07/2026) e MP nº 1.394/2026, consultadas em 15/12/2026."
-    />
+  <section class="section" aria-labelledby="rodada">
+    <div class="container split split-reverse">
+      <div class="prose">
+        <h2 id="rodada">Como funciona uma rodada do Aviator?</h2>
+        <p>
+          Toda rodada passa por três fases. Primeiro as participações são registradas. Depois o avião decola e o
+          multiplicador sobe sem parar na tela. Por fim, num ponto aleatório, o avião sai da tela e a rodada acaba.
+          Quem saiu antes recebe o valor multiplicado pelo número daquele instante; quem ficou perde.
+        </p>
+        <p>
+          O multiplicador não indica chance de ganhar. Esperar um número maior só aumenta o tempo exposto a uma rodada
+          que pode acabar a qualquer momento. O passo a passo, com glossário, está no guia de
+          <a href="/como-funciona/">como funciona Aviator</a>.
+        </p>
+      </div>
+      <figure class="split-media">
+        <img
+          src="/images/aviator-rodada-multiplicador-5-81x.webp"
+          alt="Rodada do Aviator em andamento com o multiplicador em 5,81x e a curva vermelha subindo"
+          width="920"
+          height="520"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Uma rodada em andamento: o multiplicador sobe junto com a curva até o avião sair da tela.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <h2>Quais são os riscos?</h2>
-    <p>
-      <strong>O principal risco é a perda de dinheiro: o resultado de cada rodada é aleatório e nenhum método garante
-      retorno.</strong> Além disso, há riscos que vão além do jogo em si:
-    </p>
-    <ul>
-      <li><strong>Perda financeira:</strong> o multiplicador pode terminar antes de qualquer retorno, inclusive em várias rodadas seguidas.</li>
-      <li><strong>Aleatoriedade mal interpretada:</strong> sequências passadas não revelam a próxima rodada — veja as <a href="/probabilidades/">probabilidades do Aviator</a>.</li>
-      <li><strong>Páginas e apps falsos:</strong> sites, grupos e aplicativos usam o nome do jogo para coletar dados ou vender “robôs” e “sinais”.</li>
-      <li><strong>Situação legal:</strong> desde a MP nº 1.394/2026, a oferta de apostas de quota fixa é proibida no Brasil; plataformas que continuem oferecendo o jogo não têm autorização.</li>
-    </ul>
-    <InfoCta href="/seguranca/" label="Confira os riscos" text="Veja a linha do tempo das fontes oficiais e um checklist para reconhecer fraudes." />
-  </div>
+  <section class="section section-alt" aria-labelledby="desenvolvedora">
+    <div class="container">
+      <div class="split">
+        <div class="prose">
+          <h2 id="desenvolvedora">Quem desenvolveu o Aviator?</h2>
+          <p>
+            O Ministério da Justiça e Segurança Pública identifica a empresa estoniana Spribe OÜ como desenvolvedora do
+            Aviator. Isso não faz de qualquer site, aplicativo ou perfil que use o nome “Aviator” um canal da Spribe.
+            Desenvolvedora, operadora de apostas e loja de aplicativos são papéis diferentes, como mostra o quadro.
+          </p>
+          <p>
+            Para conferir quem está por trás de um app com o nome do jogo, use a ficha do guia
+            <a href="/aplicativo/">aplicativo aviator</a>.
+          </p>
+        </div>
+        <figure class="split-media">
+          <img
+            src="/images/aviator-jogo-no-navegador-notebook.webp"
+            alt="Aviator jogado no navegador de um notebook, com o multiplicador em 8,44x"
+            width="474"
+            height="293"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>O Aviator roda no navegador do computador e no celular.</figcaption>
+        </figure>
+      </div>
+      <DataTable
+        caption="Quem é quem em torno do Aviator"
+        headers={['Quem', 'Papel', 'O que as fontes mostram']}
+        rows={[
+          ['Aviator', 'O jogo, do gênero crash game', 'Citado pelo MJSP/Senacon em notícia de 14/07/2026.'],
+          ['Spribe OÜ', 'Desenvolvedora', 'Descrita pelo MJSP como “empresa estoniana […] desenvolvedora do jogo eletrônico Aviator”.'],
+          ['Operadoras de apostas', 'Empresas que levavam o jogo ao público', 'A MP nº 1.394/2026 extinguiu as autorizações de apostas de quota fixa no Brasil.'],
+          ['Lojas e apps de terceiros', 'Distribuição de aplicativos', 'Usar o nome “Aviator” não prova ligação com a desenvolvedora.'],
+          ['AviatorPlay', 'Apresenta e explica jogos crash', 'Não opera apostas e não tem ligação com a desenvolvedora nem com operadoras.'],
+        ]}
+        note="Fontes: MJSP/Senacon (14/07/2026) e MP nº 1.394/2026, consultadas em 15/12/2026."
+      />
+    </div>
+  </section>
 
-  <section class="section section-alt" aria-labelledby="guias">
+  <section class="section" aria-labelledby="prever">
+    <div class="container split split-reverse">
+      <div class="prose">
+        <h2 id="prever">Dá para prever o resultado do Aviator?</h2>
+        <p>
+          Não. Cada rodada tem resultado aleatório, e uma rodada não depende da anterior. Multiplicadores altos chamam
+          atenção, mas não mudam a chance da próxima rodada. RTP, variância e valor esperado estão explicados, com
+          exemplos de moeda, nas <a href="/probabilidades/">probabilidades do Aviator</a>.
+        </p>
+        <p>
+          É por isso que robôs, “sinais” e preditores não entregam o que prometem. Antes de pagar ou passar dados para
+          um <a href="/robos-e-sinais/">robô aviator</a>, veja o que essas ofertas teriam de provar e os sinais de
+          golpe mais comuns.
+        </p>
+      </div>
+      <figure class="split-media">
+        <img
+          src="/images/aviator-multiplicador-alto-145x.webp"
+          alt="Tela do Aviator com multiplicador alto de 145,47x, resultado que não se repete por padrão"
+          width="596"
+          height="335"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Um 145,47x na tela não aumenta a chance de outro multiplicador alto na rodada seguinte.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="apps">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="apps">Como evitar aplicativos falsos do Aviator?</h2>
+        <p>
+          Qualquer pessoa consegue publicar um app com nome ou ícone parecido. Antes de instalar, confira quem publica,
+          qual é o identificador do pacote e que permissões o app pede. Apps que querem ler SMS, contatos ou controlar a
+          tela sem explicar o motivo merecem desconfiança.
+        </p>
+        <p>
+          A ficha completa de verificação, com o que fazer em cada caso, está no guia
+          <a href="/aplicativo/">Aplicativo Aviator: como identificar riscos</a>.
+        </p>
+      </div>
+      <figure class="split-media">
+        <img
+          src="/images/aplicativo-aviator-permissoes-suspeitas.webp"
+          alt="Celular pedindo permissões suspeitas de SMS, contatos, arquivos e sobreposição de tela em um app falso"
+          width="720"
+          height="420"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Quatro pedidos de permissão que merecem desconfiança.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="riscos">
+    <div class="container split split-reverse">
+      <div class="prose">
+        <h2 id="riscos">Quais são os riscos?</h2>
+        <p>
+          O maior risco é perder dinheiro. Cada rodada tem resultado aleatório, e nenhum método garante retorno. Há
+          outros riscos em volta do jogo:
+        </p>
+        <ul>
+          <li>A rodada pode acabar antes de qualquer retorno, várias vezes seguidas.</li>
+          <li>Sequências passadas não dizem nada sobre a próxima rodada.</li>
+          <li>Sites, grupos e aplicativos usam o nome do jogo para pegar dados pessoais ou vender “robôs” e “sinais”.</li>
+          <li>Desde a MP nº 1.394/2026, quem continua oferecendo apostas no Brasil está sem autorização.</li>
+        </ul>
+        <InfoCta href="/seguranca/" label="Confira os riscos" text="Veja os prazos da MP, a apuração da Senacon e como identificar fraudes." />
+      </div>
+      <figure class="split-media">
+        <img
+          src="/images/aviator-brasil-prazos-mp-1394.webp"
+          alt="Linha do tempo da MP 1.394/2026 no Brasil: publicação, sites e apps fora do ar em 10 dias e autorizações extintas em 30 dias"
+          width="960"
+          height="300"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Os prazos da MP nº 1.394/2026, contados a partir de 25 de setembro de 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="apoio">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="apoio">Onde buscar ajuda se o jogo virou problema?</h2>
+        <p>
+          Apostar mais para recuperar perdas, esconder o hábito e usar dinheiro de contas essenciais são sinais de
+          alerta. Conversar com alguém de confiança e procurar a rede pública de saúde são bons primeiros passos. O
+          CVV atende de graça pelo 188, 24 horas por dia.
+        </p>
+        <p>
+          Sinais de alerta, canais de apoio e cuidados com o orçamento estão no guia de
+          <a href="/jogo-responsavel/">jogo responsável</a>.
+        </p>
+      </div>
+      <figure class="split-media">
+        <img
+          src="/images/jogo-responsavel-orcamento-prioridades.webp"
+          alt="Envelopes de orçamento sobre a mesa para moradia, alimentação, saúde, contas fixas e reserva, ao lado de um cartão de crédito marcado com não para apostas"
+          width="720"
+          height="380"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>O essencial vem antes de tudo. Dinheiro emprestado não deve ir para apostas.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guias">
     <div class="container">
       <div class="section-head">
         <h2 id="guias">Guias sobre o Aviator</h2>
-        <p>Cada guia responde a uma dúvida específica, com resposta direta, fontes datadas e sem links comerciais.</p>
+        <p>Cada guia responde a uma pergunta, com fontes datadas no final.</p>
       </div>
       <div class="cards">
         {GUIDE_ORDER.map((key, i) => (
@@ -119,31 +339,36 @@ const schema = graph(websiteSchema(), organizationSchema(), webPageSchema(page, 
     </div>
   </section>
 
-  <div class="container narrow prose">
-    <Faq>
-      <FaqItem question="Aviator é um jogo de habilidade?">
-        <p>
-          Não. O resultado de cada rodada é definido por um processo aleatório. A decisão de quando encerrar a
-          participação não altera o ponto em que a rodada termina; por isso, experiência ou “técnica” não transformam o
-          Aviator em jogo de habilidade. Entenda os conceitos em <a href="/probabilidades/">probabilidades do Aviator</a>.
-        </p>
-      </FaqItem>
-      <FaqItem question="Aviator e AviatorPlay são a mesma coisa?">
-        <p>
-          Não. Aviator é o nome do jogo desenvolvido pela Spribe OÜ. O AviatorPlay é um site editorial independente, sem
-          vínculo com a desenvolvedora ou com operadoras, que não oferece apostas, cadastro, download nem bônus. Saiba mais
-          em <a href="/sobre/">Sobre o AviatorPlay</a>.
-        </p>
-      </FaqItem>
-      <FaqItem question="Onde posso conferir informações sobre o jogo?">
-        <p>
-          Prefira fontes primárias e datadas: o aviso da Secretaria de Prêmios e Apostas do Ministério da Fazenda, o texto
-          da MP nº 1.394/2026 no Planalto e as notícias oficiais do MJSP. Listamos essas fontes abaixo e no guia
-          <a href="/seguranca/">Aviator é confiável?</a>, com a data de cada consulta.
-        </p>
-      </FaqItem>
-    </Faq>
-
-    <SourceList sources={[SOURCES.spaJogoResponsavel, SOURCES.mp1394, SOURCES.senacon]} />
-  </div>
+  <section class="section section-alt" aria-label="Perguntas frequentes e fontes">
+    <div class="container faq-grid">
+      <div class="prose">
+        <Faq>
+          <FaqItem question="Aviator é um jogo de habilidade?">
+            <p>
+              Não. Um processo aleatório define onde cada rodada termina. Escolher a hora de sair não muda esse ponto,
+              então experiência ou “técnica” não transformam o Aviator em jogo de habilidade. Os conceitos estão em
+              <a href="/probabilidades/">probabilidades do Aviator</a>.
+            </p>
+          </FaqItem>
+          <FaqItem question="Aviator e AviatorPlay são a mesma coisa?">
+            <p>
+              Não. Aviator é o jogo desenvolvido pela Spribe OÜ. O AviatorPlay apresenta e explica jogos crash, como o
+              Aviator, e não aceita apostas, não faz cadastro e não distribui aplicativos. Mais detalhes em
+              <a href="/sobre/">Sobre o AviatorPlay</a>.
+            </p>
+          </FaqItem>
+          <FaqItem question="Onde posso conferir informações sobre o jogo?">
+            <p>
+              Nas fontes oficiais: o aviso da Secretaria de Prêmios e Apostas do Ministério da Fazenda, o texto da MP nº
+              1.394/2026 no site do Planalto e as notícias do MJSP. Elas estão listadas ao lado e no guia
+              <a href="/seguranca/">Aviator é confiável?</a>, com a data de consulta.
+            </p>
+          </FaqItem>
+        </Faq>
+      </div>
+      <div class="prose">
+        <SourceList sources={[SOURCES.spaJogoResponsavel, SOURCES.mp1394, SOURCES.senacon, AVIATOR_SOURCE]} />
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,0 +1,65 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import { PAGES, GUIDE_ORDER, type PageEntry } from '../../data/pages';
+import { AUTHORS } from '../../data/site';
+import { personSchema } from '../../utils/seo';
+
+const author = AUTHORS.find((a) => a.slug === 'magnho-jose')!;
+const page: PageEntry = {
+  path: author.profileUrl,
+  kind: 'institutional',
+  seoTitle: 'Magnho José: jornalista de jogos e autor do AviatorPlay',
+  description:
+    'Conheça Magnho José, jornalista do BNLData e presidente do Instituto Brasileiro Jogo Legal, autor dos guias do AviatorPlay sobre Aviator e jogos crash.',
+  h1: author.name,
+  navLabel: author.name,
+  primaryQuery: author.name,
+  breadcrumb: author.name,
+};
+const guides = [...GUIDE_ORDER.map((k) => PAGES[k]), PAGES.jogosCrash];
+---
+
+<PageLayout page={page} parents={[{ name: 'Autores', path: PAGES.autores.path }]} entities={{ about: [personSchema(author)] }}>
+  <DirectAnswer slot="lead" label="Quem é">
+    <p>
+      <strong>{author.name} é {author.jobTitle.charAt(0).toLowerCase() + author.jobTitle.slice(1)}.</strong> Edita o
+      BNLData, preside o Instituto Brasileiro Jogo Legal (IJL) e é autor e revisor dos guias do AviatorPlay.
+    </p>
+  </DirectAnswer>
+
+  {author.photo && (
+    <figure class="author-photo">
+      <img src={author.photo.src} alt={`Foto de ${author.name}, jornalista e autor do AviatorPlay`} width={author.photo.width} height={author.photo.height} decoding="async" />
+    </figure>
+  )}
+  <h2>Trajetória</h2>
+  {author.bio.map((p) => <p>{p}</p>)}
+  {author.fullName && <p class="muted">Nome completo: {author.fullName}.</p>}
+
+  <h2>Cargos e atuação</h2>
+  <ul>
+    {author.positions.map((p) => <li>{p}</li>)}
+  </ul>
+
+  {author.awards.length > 0 && (
+    <Fragment>
+      <h2>Reconhecimento</h2>
+      <ul>
+        {author.awards.map((a) => <li>{a}</li>)}
+      </ul>
+    </Fragment>
+  )}
+
+  <h2>Vínculos com o setor</h2>
+  <p>
+    Pela <a href="/politica-editorial/">política editorial</a>, autores declaram vínculos com organizações do setor.
+    {author.name} declara: editor do BNLData e presidente do Instituto Brasileiro Jogo Legal, entidade que defende a
+    regulamentação de jogos e apostas no Brasil.
+  </p>
+
+  <h2>Guias escritos e revisados</h2>
+  <ul>
+    {guides.map((g) => <li><a href={g.path}>{g.h1}</a></li>)}
+  </ul>
+</PageLayout>

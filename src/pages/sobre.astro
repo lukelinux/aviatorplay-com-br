@@ -3,75 +3,82 @@ import PageLayout from '../layouts/PageLayout.astro';
 import DirectAnswer from '../components/DirectAnswer.astro';
 import DataTable from '../components/DataTable.astro';
 import InfoCta from '../components/InfoCta.astro';
-import Disclosure from '../components/Disclosure.astro';
+import Figure from '../components/Figure.astro';
 import { PAGES } from '../data/pages';
 import { PUBLISHER } from '../data/site';
 
 const page = PAGES.sobre;
-const pending = 'Em confirmação — será publicado somente após verificação';
+const pending = 'Em confirmação';
 ---
 
 <PageLayout page={page}>
-  <DirectAnswer slot="lead" label="Em resumo">
+  <DirectAnswer slot="lead">
     <p>
-      <strong>O AviatorPlay é um site editorial independente que explica o jogo Aviator, seus riscos e a situação
-      regulatória no Brasil.</strong> Não somos o site oficial do jogo, não temos vínculo com a desenvolvedora ou com
-      operadores e não oferecemos apostas, cadastro, download nem bônus.
+      <strong>O AviatorPlay apresenta os jogos crash, como o Aviator.</strong> Explicamos como as rodadas funcionam, o
+      que a matemática diz sobre ganhar e perder, como reconhecer apps e promessas falsas e o que a lei brasileira
+      determina hoje. Não somos o site oficial do jogo e não aceitamos apostas.
     </p>
   </DirectAnswer>
 
-  <Disclosure />
-
   <h2>Quem é o AviatorPlay?</h2>
   <p>
-    O AviatorPlay é um projeto editorial publicado no domínio aviatorplay.com.br. A identificação formal do responsável
-    pelo site {PUBLISHER.confirmed ? 'está descrita abaixo.' : 'ainda está em confirmação e será publicada nesta página assim que a documentação for verificada.'}
-    Preferimos indicar essa pendência a publicar dados não confirmados.
+    O AviatorPlay está no ar em aviatorplay.com.br e fala de um gênero que ficou popular no Brasil: o crash game, em
+    que um multiplicador sobe até parar de repente. O Aviator é o exemplo mais conhecido, e por isso está no centro dos
+    nossos guias.
+    {PUBLISHER.confirmed
+      ? ' Os dados de identificação do responsável estão no quadro abaixo.'
+      : ' Os dados formais do responsável pelo site vão aparecer no quadro abaixo assim que forem confirmados.'}
   </p>
   <p>
-    O domínio já hospedou, em anos anteriores, um site com outro conteúdo e outra proposta. O uso atual do domínio não
-    estabelece continuidade com aquele projeto, com suas marcas ou com seus materiais, que não reutilizamos.
+    Em anos anteriores, o domínio hospedou outro site, com outra proposta. Não reaproveitamos aquele conteúdo, as marcas
+    nem os materiais dele.
   </p>
   <DataTable
-    caption="Ficha de identidade editorial"
-    headers={['Item', 'Situação nesta versão']}
+    caption="Ficha do AviatorPlay"
+    headers={['Item', 'Situação']}
     rows={[
-      ['Natureza do site', 'Editorial e informativo, para adultos'],
-      ['Responsável editorial', PUBLISHER.responsible ?? pending],
+      ['O que fazemos', 'Apresentamos e explicamos jogos crash, como o Aviator, para maiores de 18 anos'],
+      ['Responsável', PUBLISHER.responsible ?? pending],
       ['Razão social e CNPJ', PUBLISHER.legalName ?? pending],
-      ['Vínculo com a desenvolvedora do jogo', 'Nenhum'],
-      ['Vínculo com operadores ou lojas de apps', 'Nenhum'],
+      ['Ligação com a desenvolvedora do jogo', 'Nenhuma'],
+      ['Ligação com operadoras ou lojas de apps', 'Nenhuma'],
       ['Links de afiliados, patrocínio ou bônus', 'Nenhum'],
-      ['Correções', 'Procedimento descrito na política editorial e na página de contato'],
+      ['Correções', 'Como pedir está na política editorial e na página de contato'],
     ]}
   />
 
   <h2>Qual é a finalidade deste site?</h2>
   <p>
-    Nossa finalidade é educacional: responder de forma direta às dúvidas mais buscadas sobre o Aviator — o que é, como
-    funciona, como identificar aplicativos de terceiros, o que significam probabilidade e RTP, por que robôs e sinais não
-    comprovam previsões, qual é a situação legal e como buscar apoio. Escrevemos para adultos e evitamos qualquer
-    incentivo a apostar.
+    Responder às dúvidas que mais aparecem sobre o Aviator e outros crash games: o que é, como funciona, como
+    reconhecer aplicativos de terceiros, o que significam probabilidade e RTP, por que robôs e sinais não funcionam, o
+    que diz a lei e onde buscar apoio. Escrevemos para adultos e não incentivamos ninguém a apostar.
   </p>
+  <Figure
+    src="/images/aviatorplay-guias-jogos-crash.webp"
+    alt="Mapa dos seis guias do AviatorPlay ligados ao tema central"
+    width={960}
+    height={340}
+    caption="Os seis guias do AviatorPlay, cada um respondendo a uma pergunta."
+  />
   <p>
-    Não alegamos relação com a desenvolvedora do jogo nem com qualquer empresa do setor. Desde a MP nº 1.394/2026, a
-    oferta e a publicidade de apostas de quota fixa são proibidas no Brasil, e o site não contém publicidade de apostas.
+    Não temos relação com a desenvolvedora do Aviator nem com empresas de apostas. Desde a MP nº 1.394/2026, oferecer
+    e anunciar apostas de quota fixa é proibido no Brasil, e o site não exibe nenhuma publicidade de apostas.
   </p>
 
   <h2>Como produzimos e atualizamos as informações?</h2>
   <p>
-    Cada guia parte de fontes primárias — atos normativos, órgãos públicos e documentos oficiais —, com a data em que
-    foram consultadas. Afirmações sem fonte verificável ficam fora do texto. Os critérios de seleção de fontes, revisão
-    e correção estão na <a href="/politica-editorial/">política editorial</a>, e as pessoas responsáveis pelos conteúdos
-    serão apresentadas em <a href="/autores/">Autores</a> quando a participação for confirmada.
+    Cada guia parte de fontes primárias, como leis, órgãos públicos e documentos oficiais, e informa quando elas foram
+    consultadas. O que não tem fonte confiável fica de fora. Os critérios de fontes, revisão e correção estão na
+    <a href="/politica-editorial/">política editorial</a>. Os guias são escritos e revisados pelo jornalista Magnho José, e a
+    trajetória dele está em <a href="/autores/">Autores</a>.
   </p>
   <InfoCta href="/politica-editorial/" label="Conheça nossa política editorial" />
 
   <h2>Como entrar em contato?</h2>
   <p>
-    As instruções para enviar dúvidas editoriais e pedidos de correção estão na página de <a href="/contato/">contato</a>.
-    O AviatorPlay não opera contas, não processa pagamentos e não presta suporte a plataformas de apostas. As
-    condições de uso do conteúdo estão nos <a href="/termos-de-uso/">termos de uso</a>, e o tratamento de dados, na
+    Dúvidas sobre os conteúdos e pedidos de correção seguem as orientações da página de <a href="/contato/">contato</a>.
+    Não gerenciamos contas, não processamos pagamentos e não damos suporte a plataformas de apostas. As regras de uso
+    do conteúdo estão nos <a href="/termos-de-uso/">termos de uso</a>, e o tratamento de dados, na
     <a href="/privacidade/">política de privacidade</a>.
   </p>
 </PageLayout>

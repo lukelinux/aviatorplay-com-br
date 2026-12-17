@@ -1,6 +1,6 @@
 ---
 /**
- * Layout das páginas editoriais (guias) e institucionais: breadcrumb visível,
+ * Layout dos guias e das páginas institucionais: breadcrumb visível,
  * H1 aprovado, resposta direta, bloco editorial, conteúdo, relacionadas e fontes.
  */
 import BaseLayout from './BaseLayout.astro';
@@ -9,26 +9,51 @@ import EditorialInfo from '../components/EditorialInfo.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Figure from '../components/Figure.astro';
 import { SITE } from '../data/site';
-import type { PageEntry } from '../data/pages';
-import { articleSchema, breadcrumbSchema, graph, webPageSchema, websiteSchema, type Crumb } from '../utils/seo';
+import { PAGES, GUIDE_ORDER, type PageEntry } from '../data/pages';
+import { articleSchema, breadcrumbSchema, graph, webPageSchema, websiteSchema, MP_1394_ENTITY, type Crumb, type PageEntities } from '../utils/seo';
+import { aviatorEntity } from '../data/crash-games';
 
 interface Props {
   page: PageEntry;
-  reviewNeeded?: string;
-  /** Exibe o aviso de independência (guias). */
+  /** Exibe o aviso de site não oficial logo após a autoria. */
   showDisclosure?: boolean;
+  /** Níveis intermediários do breadcrumb (ex.: Jogos crash). */
+  parents?: Crumb[];
+  /** Lista de navegação da coluna lateral (padrão: guias sobre o Aviator). */
+  asideNav?: { title: string; items: { href: string; label: string }[] };
+  /** Entidades da página; nos guias do Aviator o padrão é o próprio jogo + MP 1.394. */
+  entities?: PageEntities;
 }
-const { page, reviewNeeded, showDisclosure = page.kind === 'guide' } = Astro.props;
+const { page, showDisclosure = false, parents = [], asideNav, entities } = Astro.props;
 
 const crumbs: Crumb[] = [
   { name: 'AviatorPlay', path: '/' },
+  ...parents,
   { name: page.breadcrumb ?? page.h1, path: page.path },
 ];
+const sideNav = asideNav ?? {
+  title: 'Guias sobre o Aviator',
+  items: GUIDE_ORDER.map((k) => ({ href: PAGES[k].path, label: PAGES[k].navLabel })),
+};
 
 const isGuide = page.kind === 'guide';
+
+// Sumário gerado no build a partir dos H2 do conteúdo (âncoras estáveis, sem JavaScript).
+const slugify = (t: string) =>
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const rawContent = await Astro.slots.render('default');
+const toc: { id: string; text: string }[] = [];
+const content = rawContent.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_m, attrs: string, inner: string) => {
+  const text = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const existing = attrs.match(/\bid="([^"]+)"/);
+  let id = existing ? existing[1] : slugify(text);
+  if (!existing && toc.some((t) => t.id === id)) id = `${id}-${toc.length + 1}`;
+  toc.push({ id, text });
+  return existing ? `<h2${attrs}>${inner}</h2>` : `<h2${attrs} id="${id}">${inner}</h2>`;
+});
 const schema = isGuide
-  ? graph(websiteSchema(), articleSchema(page), breadcrumbSchema(crumbs))
-  : graph(websiteSchema(), webPageSchema(page, { hasBreadcrumb: true }), breadcrumbSchema(crumbs));
+  ? graph(websiteSchema(), articleSchema(page, entities ?? { about: [aviatorEntity()], mentions: [MP_1394_ENTITY] }), breadcrumbSchema(crumbs))
+  : graph(websiteSchema(), webPageSchema(page, { hasBreadcrumb: true, entities }), breadcrumbSchema(crumbs));
 ---
 
 <BaseLayout
@@ -40,23 +65,59 @@ const schema = isGuide
   modified={SITE.contentVersionDate}
 >
   <div class={`page-hero ${isGuide ? 'page-hero-guide' : 'page-hero-inst'}`}>
-    <div class="container narrow">
+    <div class="container">
       <Breadcrumbs crumbs={crumbs} />
       <h1>{page.h1}</h1>
       <slot name="lead" />
     </div>
   </div>
 
-  <article class="container narrow prose">
-    <EditorialInfo reviewNeeded={reviewNeeded} />
-    {showDisclosure && <Disclosure />}
-    {page.image && (
-      <Figure src={page.image.src} alt={page.image.alt} width={page.image.width} height={page.image.height} priority={false} />
-    )}
-    <slot />
-  </article>
+  <div class="container page-grid">
+    <div class="page-main">
+      <article class="prose">
+        <EditorialInfo />
+        {showDisclosure && <Disclosure />}
+        {page.image && (
+          <Figure src={page.image.src} alt={page.image.alt} width={page.image.width} height={page.image.height} priority={false} />
+        )}
+        {toc.length > 1 && (
+          <details class="toc-mobile">
+            <summary>Neste guia <span class="toc-mobile-count">{toc.length} seções</span></summary>
+            <ol>
+              {toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ol>
+          </details>
+        )}
+        <Fragment set:html={content} />
+      </article>
+      <div class="page-after">
+        <slot name="after" />
+      </div>
+    </div>
 
-  <div class="container narrow page-after">
-    <slot name="after" />
+    <aside class="page-aside" aria-label="Navegação da página">
+      <div class="aside-sticky">
+        {toc.length > 1 && (
+          <nav class="aside-box aside-toc" aria-label="Sumário">
+            <p class="aside-title">Neste guia</p>
+            <ol>
+              {toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <nav class="aside-box" aria-label={sideNav.title}>
+          <p class="aside-title">{sideNav.title}</p>
+          <ul>
+            {sideNav.items.map((it) => (
+              <li><a href={it.href} aria-current={it.href === page.path ? 'page' : undefined}>{it.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="aside-box aside-help">
+          <p class="aside-title">Precisa conversar?</p>
+          <p>O CVV atende de graça pelo 188, 24 horas por dia. Veja também <a href="/jogo-responsavel/">onde buscar apoio</a>.</p>
+        </div>
+      </div>
+    </aside>
   </div>
 </BaseLayout>

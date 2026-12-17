@@ -6,12 +6,12 @@ interface Props {
   currentPath: string;
 }
 const { currentPath } = Astro.props;
-const items = GUIDE_ORDER.map((k) => PAGES[k]);
+const items = [PAGES.jogosCrash, ...GUIDE_ORDER.map((k) => PAGES[k])];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="AviatorPlay — página inicial">
+    <a class="brand" href="/" aria-label="AviatorPlay, página inicial">
       <Logo />
       <span class="brand-name">Aviator<span>Play</span></span>
     </a>

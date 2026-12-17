@@ -11,15 +11,15 @@ const institutional = INSTITUTIONAL_ORDER.map((k) => PAGES[k]);
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-about">
-      <a class="brand brand-footer" href="/" aria-label="AviatorPlay — página inicial">
-        <Logo size={32} />
+      <a class="brand brand-footer" href="/" aria-label="AviatorPlay, página inicial">
+        <Logo size={30} tone="red" />
         <span class="brand-name">Aviator<span>Play</span></span>
       </a>
       <p>
-        Site editorial independente, sem vínculo com a desenvolvedora do jogo, com operadores ou com
-        lojas de aplicativos. Não oferecemos apostas, cadastro, download nem bônus.
+        O AviatorPlay apresenta os jogos crash, como o Aviator: regras, probabilidades, aplicativos, segurança e
+        jogo responsável. Não somos o site oficial do jogo e não aceitamos apostas.
       </p>
-      <p class="footer-age"><strong>+18</strong> Conteúdo destinado a adultos. Apostas podem causar danos financeiros e emocionais.</p>
+      <p class="footer-age"><strong>+18</strong> Conteúdo para adultos. Apostar envolve risco de perda.</p>
     </div>
 
     <nav class="footer-col" aria-label="Guias do AviatorPlay">
@@ -37,7 +37,7 @@ const institutional = INSTITUTIONAL_ORDER.map((k) => PAGES[k]);
     </nav>
   </div>
   <div class="container footer-bottom">
-    <p>Versão do conteúdo: {formatDatePtBr(SITE.contentVersionDate)}.</p>
-    <p>Precisa de apoio emocional agora? O CVV atende gratuitamente pelo telefone 188, 24 horas por dia.</p>
+    <p>Atualizado em {formatDatePtBr(SITE.contentVersionDate)}.</p>
+    <p>Precisa conversar agora? O CVV atende de graça pelo 188, 24 horas por dia.</p>
   </div>
 </footer>

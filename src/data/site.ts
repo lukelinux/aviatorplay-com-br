@@ -11,7 +11,7 @@ export const SITE = {
   locale: 'pt-BR',
   ogLocale: 'pt_BR',
   description:
-    'Site editorial independente com informações sobre o Aviator, riscos, segurança e jogo responsável no Brasil.',
+    'O AviatorPlay apresenta os jogos crash, como o Aviator: regras, probabilidades, segurança e jogo responsável no Brasil.',
   /** Data real da versão atual do conteúdo (redação e consulta de fontes). */
   contentVersionDate: '2026-12-15',
   /** Data em que as fontes externas foram consultadas pela última vez. */
@@ -39,20 +39,53 @@ export const CONTACT = {
 } as const;
 
 /**
- * Autores e revisores confirmados (consentimento, função e participação real).
- * Lista vazia = nenhuma autoria individual publicada.
- *
- * Magnho José é candidato editorial NÃO confirmado: não incluir aqui nem criar
- * /autores/magnho-jose/ antes de consentimento, credenciais e participação efetiva.
+ * Autores publicados. Biografia e vínculos fornecidos pelo responsável pelo site
+ * em 16/12/2026; não acrescentar cargos, prêmios ou formações sem nova informação.
  */
 export interface Author {
   slug: string;
   name: string;
+  /** Nome completo/civil, quando diferente do nome de assinatura. */
+  fullName?: string;
   role: string;
+  /** Cargo em uma linha, usado no perfil e no schema (jobTitle). */
+  jobTitle: string;
   profileUrl: string;
+  /** Parágrafos da biografia. */
+  bio: string[];
+  /** Cargos e atuação, também declarados como vínculos com o setor. */
+  positions: string[];
+  awards: string[];
+  /** Organizações às quais a pessoa é vinculada (schema affiliation). */
+  affiliations: string[];
   sameAs: string[];
+  /** Foto autorizada pela pessoa (WebP quadrado, ex.: 480x480). */
+  photo?: { src: string; width: number; height: number };
 }
-export const AUTHORS: Author[] = [];
+export const AUTHORS: Author[] = [
+  {
+    slug: 'magnho-jose',
+    name: 'Magnho José',
+    fullName: 'Magno José Santos de Souza',
+    role: 'Autor e revisor',
+    jobTitle: 'Jornalista especializado em loterias, apostas e jogos legalizados',
+    profileUrl: '/autores/magnho-jose/',
+    bio: [
+      'Magnho José é jornalista e acompanha o mercado brasileiro de loterias, apostas e jogos há quase três décadas. Desde o fim dos anos 1990 está à frente do BNLData, veículo especializado em notícias, resultados e análises do setor.',
+      'Preside o Instituto Brasileiro Jogo Legal (IJL), entidade dedicada ao debate técnico, econômico e regulatório sobre jogos e apostas no país. Conversa com frequência com parlamentares, órgãos de governo e imprensa sobre regulamentação, arrecadação, combate ao mercado ilegal e jogo responsável.',
+      'Foi professor da pós-graduação em Comunicação Empresarial da Universidade Candido Mendes (UCAM-RJ), consultor técnico da Associação Brasileira de Loterias Estaduais (ABLE) e participou de debates legislativos sobre o marco regulatório do setor.',
+    ],
+    positions: [
+      'Editor do BNLData desde o fim da década de 1990.',
+      'Presidente do Instituto Brasileiro Jogo Legal (IJL).',
+      'Ex-professor da pós-graduação em Comunicação Empresarial da Universidade Candido Mendes (UCAM-RJ).',
+      'Ex-consultor técnico da Associação Brasileira de Loterias Estaduais (ABLE).',
+    ],
+    awards: ['ICE Landmark Award, da Clarion Gaming, em 2025, pela trajetória no setor.'],
+    affiliations: ['BNLData', 'Instituto Brasileiro Jogo Legal (IJL)'],
+    sameAs: [],
+  },
+];
 
 /** Produção: build no Cloudflare Pages a partir de `main`, ou build local. */
 export function isProductionBuild(): boolean {

@@ -13,19 +13,29 @@ const SITE = 'https://aviatorplay.com.br';
 
 /** URLs aprovadas (aba URL Architecture) + metadados aprovados (Content Briefs). */
 const APPROVED = {
-  '/': ['Aviator: o que é o jogo do aviãozinho', 'O que é o Aviator?'],
-  '/como-funciona/': ['Como funciona o Aviator: regras e riscos', 'Como funciona o Aviator?'],
-  '/aplicativo/': ['Aplicativo Aviator: identificação e segurança', 'Aplicativo Aviator: como identificar riscos'],
-  '/probabilidades/': ['Probabilidades do Aviator: RTP e aleatoriedade', 'Probabilidades do Aviator'],
-  '/robos-e-sinais/': ['Robôs e sinais Aviator: riscos e falsas promessas', 'Robôs e sinais Aviator funcionam?'],
-  '/seguranca/': ['Aviator é confiável? Segurança e legislação', 'Aviator é confiável?'],
-  '/jogo-responsavel/': ['Jogo responsável: riscos e prevenção', 'Jogo responsável e prevenção de danos'],
-  '/sobre/': ['Sobre o AviatorPlay | AviatorPlay', 'Sobre o AviatorPlay'],
-  '/autores/': ['Autores do AviatorPlay | AviatorPlay', 'Autores do AviatorPlay'],
-  '/politica-editorial/': ['Política editorial | AviatorPlay', 'Política editorial'],
-  '/contato/': ['Contato | AviatorPlay', 'Contato'],
-  '/privacidade/': ['Política de privacidade | AviatorPlay', 'Política de privacidade'],
-  '/termos-de-uso/': ['Termos de uso | AviatorPlay', 'Termos de uso'],
+  '/': ['Aviator: o que é o jogo do aviãozinho e como funciona', 'O que é o Aviator?'],
+  '/como-funciona/': ['Como funciona o Aviator? Rodada e multiplicador explicados', 'Como funciona o Aviator?'],
+  '/aplicativo/': ['Aplicativo Aviator: como saber se o app é falso', 'Aplicativo Aviator: como identificar riscos'],
+  '/probabilidades/': ['Probabilidades do Aviator: RTP e por que não dá para prever', 'Probabilidades do Aviator'],
+  '/robos-e-sinais/': ['Robô Aviator funciona? A verdade sobre sinais e preditores', 'Robôs e sinais Aviator funcionam?'],
+  '/seguranca/': ['Aviator é confiável? O que diz a lei no Brasil em 2026', 'Aviator é confiável?'],
+  '/jogo-responsavel/': ['Jogo responsável: sinais de alerta e onde pedir ajuda', 'Jogo responsável e prevenção de danos'],
+  '/jogos-crash/': ['Jogos crash: Aviator, JetX, Spaceman e outros explicados', 'Jogos crash: como funcionam e quais são os principais'],
+  '/jogos-crash/jetx/': ['JetX: como funciona o jogo do jatinho da SmartSoft', 'JetX: como funciona o jogo crash'],
+  '/jogos-crash/spaceman/': ['Spaceman: como funciona o jogo do astronauta e qual o RTP', 'Spaceman: como funciona o jogo crash'],
+  '/jogos-crash/aviatrix/': ['Aviatrix: como funciona o crash game de avião personalizável', 'Aviatrix: como funciona o jogo crash'],
+  '/jogos-crash/space-xy/': ['Space XY: como funciona o jogo do foguete da BGaming', 'Space XY: como funciona o jogo crash'],
+  '/jogos-crash/mriya/': ['Mriya: como funciona o jogo crash do avião cargueiro', 'Mriya: como funciona o jogo crash'],
+  '/jogos-crash/lucky-jet/': ['Lucky Jet: como funciona e o que não é confirmado no jogo', 'Lucky Jet: como funciona o jogo crash'],
+  '/jogos-crash/speed-and-cash/': ['Speed & Cash: como funciona o jogo crash e o que conferir', 'Speed & Cash: como funciona o jogo crash'],
+  '/jogos-crash/rocket-queen/': ['Rocket Queen: como funciona o jogo crash e o que conferir', 'Rocket Queen: como funciona o jogo crash'],
+  '/sobre/': ['Sobre o AviatorPlay: jogos crash explicados sem promessas', 'Sobre o AviatorPlay'],
+  '/autores/magnho-jose/': ['Magnho José: jornalista de jogos e autor do AviatorPlay', 'Magnho José'],
+  '/autores/': ['Autores do AviatorPlay: quem escreve e revisa os guias', 'Autores do AviatorPlay'],
+  '/politica-editorial/': ['Política editorial do AviatorPlay: fontes e correções', 'Política editorial'],
+  '/contato/': ['Contato do AviatorPlay: dúvidas e pedidos de correção', 'Contato'],
+  '/privacidade/': ['Política de privacidade do AviatorPlay: sem cookies', 'Política de privacidade'],
+  '/termos-de-uso/': ['Termos de uso do AviatorPlay: regras para usar o conteúdo', 'Termos de uso'],
 };
 const GUIDES = ['/como-funciona/', '/aplicativo/', '/probabilidades/', '/robos-e-sinais/', '/seguranca/', '/jogo-responsavel/'];
 
@@ -47,6 +57,9 @@ const EXTERNAL_ALLOW = [
   /^https:\/\/support\.google\.com\/(googleplay|android)\//,
   /^https:\/\/cvv\.org\.br\/$/,
   /^https:\/\/www\.consumidor\.gov\.br\/$/,
+  // Sites oficiais das desenvolvedoras dos jogos crash (fontes primárias) e comunicado de lançamento.
+  /^https:\/\/(www\.)?(smartsoftgaming\.com|pragmaticplay\.com|aviatrix\.bet|bgaming\.com|spribe\.co|netgamenv\.com)\//,
+  /^https:\/\/www\.intergameonline\.com\/igaming\/news\//,
 ];
 const FORBIDDEN_SCHEMA = ['FAQPage', 'Review', 'AggregateRating', 'SoftwareApplication', 'MobileApplication', 'Offer', 'HowTo', 'Product'];
 
@@ -79,9 +92,8 @@ test('dist existe (rode npm run build antes)', () => {
 test('exatamente as URLs aprovadas são geradas (+404); perfil condicional ausente', () => {
   for (const p of Object.keys(APPROVED)) assert.ok(existsSync(fileFor(p)), `faltando ${p}`);
   assert.ok(existsSync(join(DIST, '404.html')), '404.html ausente');
-  assert.ok(!existsSync(join(DIST, 'autores', 'magnho-jose')), 'perfil condicional não pode ser publicado');
   const generated = allHtmlFiles(DIST).map((f) => f.slice(DIST.length).replace(/\\/g, '/'));
-  const expected = new Set([...Object.keys(APPROVED).map((p) => (p === '/' ? 'index.html' : `${p.slice(1)}index.html`)), '404.html']);
+  const expected = new Set([...Object.keys(APPROVED).map((p) => (p === '/' ? 'index.html' : `${p.slice(1)}index.html`)), '404.html', 'contato/enviado/index.html', 'contato/erro/index.html']);
   assert.deepEqual(generated.filter((f) => !expected.has(f)), [], 'páginas não aprovadas no build');
 });
 
@@ -173,7 +185,8 @@ test('links externos apenas para fontes verificadas; sem CTA comercial', () => {
       if (/^https?:/.test(h) && !EXTERNAL_ALLOW.some((re) => re.test(h))) bad.push(`${p} → ${h}`);
       if (/play\.google\.com|\.apk\b|apps\.apple\.com/.test(h)) bad.push(`${p} → link de download ${h}`);
     }
-    if (/<form\b/.test(html)) bad.push(`${p}: formulário`);
+    const forms = [...html.matchAll(/<form\b([^>]*)>/g)].map((m) => m[1]);
+    if (forms.length && (p !== '/contato/' || forms.some((a) => !/action="\/api\/contato"/.test(a) || !/method="post"/.test(a)))) bad.push(`${p}: formulário fora do contato`);
   }
   assert.deepEqual(bad, []);
 });
@@ -198,8 +211,12 @@ test('títulos e descriptions únicos', () => {
   assert.equal(new Set(descs).size, descs.length);
 });
 
-test('autoria: candidato não confirmado não aparece no site', () => {
-  for (const f of allHtmlFiles(DIST)) assert.ok(!/Magnho/i.test(readFileSync(f, 'utf8')), `${f} cita candidato não confirmado`);
+test('autoria: guias assinados por Magnho José, com Person no schema', () => {
+  for (const p of GUIDES) {
+    const html = read(p);
+    assert.match(html, /href="\/autores\/magnho-jose\/"[^>]*>Magnho José</, `${p}: assinatura ausente`);
+    assert.match(html, /"@type":"Person"[^}]*"name":"Magnho José"/, `${p}: Person ausente no schema`);
+  }
 });
 
 test('sitemap contém exatamente as URLs aprovadas', () => {
@@ -242,4 +259,45 @@ test('Cloudflare: _headers com segurança e noindex de preview; _redirects sem r
     assert.ok(existsSync(fileFor(to)), `destino inexistente: ${to}`);
     assert.ok(!rules.some(([f]) => f === to), `cadeia de redirecionamento: ${from} → ${to}`);
   }
+});
+
+test('entidades: páginas de jogos crash declaram o jogo (Game) e a desenvolvedora (Organization)', () => {
+  const problems = [];
+  const UNVERIFIED_GAMES = ['/jogos-crash/lucky-jet/', '/jogos-crash/speed-and-cash/', '/jogos-crash/rocket-queen/'];
+  for (const p of Object.keys(APPROVED).filter((x) => /^\/jogos-crash\/[^/]+\/$/.test(x) && !UNVERIFIED_GAMES.includes(x))) {
+    const blocks = [...read(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const article = blocks.flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'Article');
+    const about = article?.about;
+    if (!about || about['@type'] !== 'Game' || about.author?.['@type'] !== 'Organization' || !/^https:\/\//.test(about.url ?? '')) problems.push(p);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('CTA do Aviator em todas as páginas indexáveis, levando só à página oficial da Spribe', () => {
+  const missing = [];
+  for (const p of Object.keys(APPROVED)) {
+    const html = read(p);
+    const m = html.match(/<section class="aviator-cta"[\s\S]*?<\/section>/);
+    if (!m) { missing.push(`${p}: sem CTA`); continue; }
+    const ext = hrefs(m[0]).filter((h) => /^https?:/.test(h));
+    if (ext.some((h) => h !== 'https://spribe.co/games/aviator')) missing.push(`${p}: destino externo inesperado`);
+  }
+  for (const f of ['404.html', 'contato/enviado/index.html', 'contato/erro/index.html']) {
+    if (readFileSync(join(DIST, f), 'utf8').includes('class="aviator-cta"')) missing.push(`${f}: CTA em página noindex`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('CTA fixo em todas as páginas indexáveis, só para a página oficial da Spribe', () => {
+  const bad = [];
+  for (const p of Object.keys(APPROVED)) {
+    const m = read(p).match(/<aside class="sticky-cta"[\s\S]*?<\/aside>/);
+    if (!m) { bad.push(`${p}: sem CTA fixo`); continue; }
+    const ext = hrefs(m[0]).filter((h) => /^https?:/.test(h));
+    if (ext.length !== 1 || ext[0] !== 'https://spribe.co/games/aviator') bad.push(`${p}: destino inesperado`);
+  }
+  for (const f of ['404.html', 'contato/enviado/index.html', 'contato/erro/index.html']) {
+    if (readFileSync(join(DIST, f), 'utf8').includes('class="sticky-cta"')) bad.push(`${f}: CTA fixo em página noindex`);
+  }
+  assert.deepEqual(bad, []);
 });
