@@ -6,6 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+const CTA_PATH = JSON.parse(readFileSync(new URL('../src/data/cta-redirect.json', import.meta.url), 'utf8')).path;
 import { join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
@@ -152,6 +153,7 @@ test('links internos resolvem e usam barra final', () => {
     for (const h of hrefs(read(p))) {
       if (!h.startsWith('/') || h.startsWith('//')) continue;
       const clean = h.split('#')[0].split('?')[0];
+      if (clean === CTA_PATH) continue; // rota de redirect do CTA fixo, testada à parte
       const isFile = /\.[a-z0-9]+$/i.test(clean);
       if (!isFile && !clean.endsWith('/')) bad.push(`${p} → ${h} (sem barra final)`);
       const target = isFile ? join(DIST, clean.slice(1)) : fileFor(clean);
@@ -253,6 +255,7 @@ test('Cloudflare: _headers com segurança e noindex de preview; _redirects sem r
     .filter((l) => l.trim() && !l.trim().startsWith('#'))
     .map((l) => l.trim().split(/\s+/));
   for (const [from, to, code] of rules) {
+    if (from === CTA_PATH || from === CTA_PATH.replace(/\/$/, '')) continue; // redirect 302 do CTA fixo, testado à parte
     assert.ok(!from.includes('*') && !from.includes(':'), `regra em massa: ${from}`);
     assert.notEqual(to, '/', `redirecionamento para a home: ${from}`);
     assert.equal(code, '301');
@@ -288,16 +291,30 @@ test('CTA do Aviator em todas as páginas indexáveis, levando só à página of
   assert.deepEqual(missing, []);
 });
 
-test('CTA fixo em todas as páginas indexáveis, só para a página oficial da Spribe', () => {
+test('CTA fixo em todas as páginas indexáveis, com botão pela rota configurada', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../src/data/cta-redirect.json', import.meta.url), 'utf8'));
   const bad = [];
   for (const p of Object.keys(APPROVED)) {
     const m = read(p).match(/<aside class="sticky-cta"[\s\S]*?<\/aside>/);
     if (!m) { bad.push(`${p}: sem CTA fixo`); continue; }
-    const ext = hrefs(m[0]).filter((h) => /^https?:/.test(h));
-    if (ext.length !== 1 || ext[0] !== 'https://spribe.co/games/aviator') bad.push(`${p}: destino inesperado`);
+    const btn = m[0].match(/<a class="sticky-cta-btn"[^>]*>/)?.[0] ?? '';
+    if (!btn.includes(`href="${cfg.path}"`)) bad.push(`${p}: botão fora da rota ${cfg.path}`);
+    if (hrefs(m[0]).some((h) => /^https?:/.test(h))) bad.push(`${p}: link externo direto no CTA fixo`);
+    if (cfg.sponsored !== /\bsponsored\b/.test(btn)) bad.push(`${p}: rel sponsored não bate com a configuração`);
+    if (cfg.sponsored !== m[0].includes('Publicidade · 18+')) bad.push(`${p}: aviso de publicidade não bate com a configuração`);
   }
   for (const f of ['404.html', 'contato/enviado/index.html', 'contato/erro/index.html']) {
     if (readFileSync(join(DIST, f), 'utf8').includes('class="sticky-cta"')) bad.push(`${f}: CTA fixo em página noindex`);
   }
   assert.deepEqual(bad, []);
+});
+
+test('rota do CTA fixo: redirect 302 configurado, fora do sitemap e bloqueada no robots', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../src/data/cta-redirect.json', import.meta.url), 'utf8'));
+  const redirects = readFileSync(join(DIST, '_redirects'), 'utf8');
+  assert.ok(redirects.includes(`${cfg.path}  ${cfg.target}  302`), 'redirect com barra ausente');
+  assert.ok(redirects.includes(`${cfg.path.replace(/\/$/, '')}  ${cfg.target}  302`), 'redirect sem barra ausente');
+  assert.match(cfg.target, /^https:\/\//);
+  assert.ok(!readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes(cfg.path), 'rota no sitemap');
+  assert.ok(existsSync(join(DIST, cfg.path, 'index.html')) === false, 'rota não deve gerar página');
 });

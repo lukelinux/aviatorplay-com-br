@@ -1767,3 +1767,16 @@ body.has-sticky-cta:has(.sticky-cta-toggle:checked) {
   .sticky-cta-eyebrow-long { display: none; }
   .sticky-cta-eyebrow-short { display: block; }
 }
+/* Aviso exibido só quando o botão do CTA fixo for publicidade (cta-redirect.json "sponsored": true). */
+.sticky-cta-ad {
+  flex: none;
+  align-self: center;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
