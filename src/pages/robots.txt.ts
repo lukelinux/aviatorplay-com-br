@@ -26,7 +26,7 @@ export const GET: APIRoute = () => {
     for (const bot of AI_TRAINING_CRAWLERS) {
       lines.push(`User-agent: ${bot}`, 'Disallow: /', '');
     }
-    lines.push('User-agent: *', 'Allow: /', 'Disallow: /aviator/', '', `Sitemap: ${SITE.url}/sitemap-index.xml`, '');
+    lines.push('User-agent: *', 'Allow: /', 'Disallow: /aviator-login/', '', `Sitemap: ${SITE.url}/sitemap-index.xml`, '');
   } else {
     lines.push('User-agent: *', 'Disallow: /', '');
   }
