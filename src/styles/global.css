@@ -1761,3 +1761,9 @@ body.has-sticky-cta:has(.sticky-cta-toggle:checked) {
 @media (prefers-reduced-motion: reduce) {
   .sticky-cta-plane { animation: none; display: none; }
 }
+
+.sticky-cta-eyebrow-short { display: none; }
+@media (max-width: 640px) {
+  .sticky-cta-eyebrow-long { display: none; }
+  .sticky-cta-eyebrow-short { display: block; }
+}

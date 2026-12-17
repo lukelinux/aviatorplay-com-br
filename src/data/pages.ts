@@ -23,9 +23,9 @@ export const PAGES = {
   home: {
     path: '/',
     kind: 'home',
-    seoTitle: 'Aviator: o que é o jogo do aviãozinho e como funciona',
+    seoTitle: 'Aviator: o jogo do aviãozinho original da Spribe',
     description:
-      'Entenda o Aviator, o jogo do aviãozinho: como a rodada funciona, quem criou o jogo, os riscos reais e o que mudou no Brasil com a MP 1.394/2026.',
+      'Aviator, o jogo do aviãozinho original da Spribe e a indicação do momento do AviatorPlay: multiplicador sem limite fixo, RTP de 97% e como a rodada funciona.',
     h1: 'O que é o Aviator?',
     navLabel: 'Início',
     primaryQuery: 'Aviator',

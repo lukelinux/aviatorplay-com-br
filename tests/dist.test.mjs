@@ -13,7 +13,7 @@ const SITE = 'https://aviatorplay.com.br';
 
 /** URLs aprovadas (aba URL Architecture) + metadados aprovados (Content Briefs). */
 const APPROVED = {
-  '/': ['Aviator: o que é o jogo do aviãozinho e como funciona', 'O que é o Aviator?'],
+  '/': ['Aviator: o jogo do aviãozinho original da Spribe', 'O que é o Aviator?'],
   '/como-funciona/': ['Como funciona o Aviator? Rodada e multiplicador explicados', 'Como funciona o Aviator?'],
   '/aplicativo/': ['Aplicativo Aviator: como saber se o app é falso', 'Aplicativo Aviator: como identificar riscos'],
   '/probabilidades/': ['Probabilidades do Aviator: RTP e por que não dá para prever', 'Probabilidades do Aviator'],
